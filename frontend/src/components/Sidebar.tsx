@@ -1,7 +1,7 @@
-import { NavLink, useNavigate } from 'react-router-dom';
+import { NavLink } from 'react-router-dom';
 import {
   LayoutDashboard, Users, Clock, CalendarDays, Banknote,
-  BarChart3, FileText, Settings, Shield, ChevronLeft, ChevronRight, LogOut
+  BarChart3, FileText, Settings, Shield, ChevronLeft, ChevronRight
 } from 'lucide-react';
 import { useState } from 'react';
 import styles from './Sidebar.module.scss';
@@ -20,13 +20,6 @@ const navItems = [
 
 export default function Sidebar() {
   const [collapsed, setCollapsed] = useState(false);
-  const navigate = useNavigate();
-
-  const handleLogout = () => {
-    localStorage.clear();
-    sessionStorage.clear();
-    navigate('/', { replace: true });
-  };
 
   return (
     <aside className={`${styles.sidebar} ${collapsed ? styles.collapsed : ''}`}>
@@ -50,11 +43,6 @@ export default function Sidebar() {
           </NavLink>
         ))}
       </nav>
-
-      <button type="button" className={styles.logout} onClick={handleLogout} aria-label="Log out">
-        <LogOut size={19} />
-        {!collapsed && <span>Log out</span>}
-      </button>
 
       <button onClick={() => setCollapsed(!collapsed)} className={styles.toggle}>
         {collapsed ? <ChevronRight size={18} /> : <ChevronLeft size={18} />}
