@@ -1,0 +1,157 @@
+- generic [active] [ref=f1e1]:
+  - generic [ref=f1e3]:
+    - complementary [ref=f1e4]:
+      - generic [ref=f1e5]: HRMIS
+      - navigation [ref=f1e13]:
+        - link "Dashboard" [ref=f1e14] [cursor=pointer]:
+          - /url: "#/"
+        - link "Employees" [ref=f1e21] [cursor=pointer]:
+          - /url: "#/employees"
+        - link "Attendance" [ref=f1e28] [cursor=pointer]:
+          - /url: "#/attendance"
+        - link "Leave" [ref=f1e33] [cursor=pointer]:
+          - /url: "#/leave"
+        - link "Payroll" [ref=f1e37] [cursor=pointer]:
+          - /url: "#/payroll"
+        - link "Performance" [ref=f1e42] [cursor=pointer]:
+          - /url: "#/performance"
+        - link "Documents" [ref=f1e46] [cursor=pointer]:
+          - /url: "#/documents"
+        - link "Settings" [ref=f1e51] [cursor=pointer]:
+          - /url: "#/settings"
+        - link "Audit Logs" [ref=f1e56] [cursor=pointer]:
+          - /url: "#/audit-logs"
+      - button [ref=f1e60]
+    - generic [ref=f1e63]:
+      - banner [ref=f1e64]:
+        - heading "Payroll" [level=1] [ref=f1e479]
+        - generic [ref=f1e66]:
+          - textbox "Search..." [ref=f1e71]
+          - button [ref=f1e72]
+          - generic [ref=f1e77] [cursor=pointer]: MS
+      - main [ref=f1e78]:
+        - generic [ref=f1e480]:
+          - generic [ref=f1e481]:
+            - generic [ref=f1e482]:
+              - generic [ref=f1e483]: Oct 16 – 31, 2024
+              - generic [ref=f1e486]: 247 employees
+            - generic [ref=f1e487]:
+              - button "Export Payslips" [ref=f1e488] [cursor=pointer]
+              - button "Run Payroll" [ref=f1e492] [cursor=pointer]
+          - generic [ref=f1e495]:
+            - generic [ref=f1e496]:
+              - generic [ref=f1e497]: Total Gross
+              - generic [ref=f1e498]: ₱2,847,500.00
+            - generic [ref=f1e499]:
+              - generic [ref=f1e500]: SSS
+              - generic [ref=f1e501]: ₱145,800.00
+            - generic [ref=f1e502]:
+              - generic [ref=f1e503]: PhilHealth
+              - generic [ref=f1e504]: ₱98,500.00
+            - generic [ref=f1e505]:
+              - generic [ref=f1e506]: Pag-IBIG
+              - generic [ref=f1e507]: ₱48,200.00
+            - generic [ref=f1e508]:
+              - generic [ref=f1e509]: Withholding Tax
+              - generic [ref=f1e510]: ₱298,800.00
+          - generic [ref=f1e511]:
+            - generic [ref=f1e512]:
+              - generic [ref=f1e513]: Total Net Pay
+              - generic [ref=f1e514]: ₱2,156,200.00
+            - generic [ref=f1e515]:
+              - generic [ref=f1e516]: Total Deductions
+              - generic [ref=f1e517]: ₱691,300.00
+          - generic [ref=f1e518]:
+            - heading "Employee Payroll Details" [level=3] [ref=f1e520]
+            - table [ref=f1e522]:
+              - rowgroup [ref=f1e523]:
+                - row [ref=f1e524]:
+                  - columnheader "Employee" [ref=f1e525]
+                  - columnheader "Basic" [ref=f1e526]
+                  - columnheader "OT" [ref=f1e527]
+                  - columnheader "Gross" [ref=f1e528]
+                  - columnheader "SSS" [ref=f1e529]
+                  - columnheader "PhilHealth" [ref=f1e530]
+                  - columnheader "Pag-IBIG" [ref=f1e531]
+                  - columnheader "Tax" [ref=f1e532]
+                  - columnheader "Net Pay" [ref=f1e533]
+              - rowgroup [ref=f1e534]:
+                - row [ref=f1e535]:
+                  - cell "JDC Juan Dela Cruz" [ref=f1e536]:
+                    - generic [ref=f1e537]:
+                      - generic [ref=f1e538]: JDC
+                      - generic [ref=f1e539]: Juan Dela Cruz
+                  - cell "₱35,000.00" [ref=f1e540]
+                  - cell "₱4,375.00" [ref=f1e541]
+                  - cell "₱39,375.00" [ref=f1e542]
+                  - cell "₱1,350.00" [ref=f1e543]
+                  - cell "₱875.00" [ref=f1e544]
+                  - cell "₱200.00" [ref=f1e545]
+                  - cell "₱5,106.00" [ref=f1e546]
+                  - cell "₱31,844.00" [ref=f1e547]
+                - row [ref=f1e548]:
+                  - cell "MS Maria Santos" [ref=f1e549]:
+                    - generic [ref=f1e550]:
+                      - generic [ref=f1e551]: MS
+                      - generic [ref=f1e552]: Maria Santos
+                  - cell "₱45,000.00" [ref=f1e553]
+                  - cell "₱0.00" [ref=f1e554]
+                  - cell "₱45,000.00" [ref=f1e555]
+                  - cell "₱1,350.00" [ref=f1e556]
+                  - cell "₱1,125.00" [ref=f1e557]
+                  - cell "₱200.00" [ref=f1e558]
+                  - cell "₱7,917.00" [ref=f1e559]
+                  - cell "₱34,408.00" [ref=f1e560]
+                - row [ref=f1e561]:
+                  - cell "JR Jose Reyes" [ref=f1e562]:
+                    - generic [ref=f1e563]:
+                      - generic [ref=f1e564]: JR
+                      - generic [ref=f1e565]: Jose Reyes
+                  - cell "₱30,000.00" [ref=f1e566]
+                  - cell "₱1,875.00" [ref=f1e567]
+                  - cell "₱31,875.00" [ref=f1e568]
+                  - cell "₱1,350.00" [ref=f1e569]
+                  - cell "₱750.00" [ref=f1e570]
+                  - cell "₱200.00" [ref=f1e571]
+                  - cell "₱3,594.00" [ref=f1e572]
+                  - cell "₱25,981.00" [ref=f1e573]
+                - row [ref=f1e574]:
+                  - cell "RT Ricardo Tan" [ref=f1e575]:
+                    - generic [ref=f1e576]:
+                      - generic [ref=f1e577]: RT
+                      - generic [ref=f1e578]: Ricardo Tan
+                  - cell "₱55,000.00" [ref=f1e579]
+                  - cell "₱6,875.00" [ref=f1e580]
+                  - cell "₱61,875.00" [ref=f1e581]
+                  - cell "₱1,350.00" [ref=f1e582]
+                  - cell "₱1,375.00" [ref=f1e583]
+                  - cell "₱200.00" [ref=f1e584]
+                  - cell "₱12,135.00" [ref=f1e585]
+                  - cell "₱46,815.00" [ref=f1e586]
+                - row [ref=f1e587]:
+                  - cell "CL Carmen Lim" [ref=f1e588]:
+                    - generic [ref=f1e589]:
+                      - generic [ref=f1e590]: CL
+                      - generic [ref=f1e591]: Carmen Lim
+                  - cell "₱42,000.00" [ref=f1e592]
+                  - cell "₱0.00" [ref=f1e593]
+                  - cell "₱42,000.00" [ref=f1e594]
+                  - cell "₱1,350.00" [ref=f1e595]
+                  - cell "₱1,050.00" [ref=f1e596]
+                  - cell "₱200.00" [ref=f1e597]
+                  - cell "₱7,000.00" [ref=f1e598]
+                  - cell "₱32,400.00" [ref=f1e599]
+                - row [ref=f1e600]:
+                  - cell "LM Luz Mendoza" [ref=f1e601]:
+                    - generic [ref=f1e602]:
+                      - generic [ref=f1e603]: LM
+                      - generic [ref=f1e604]: Luz Mendoza
+                  - cell "₱65,000.00" [ref=f1e605]
+                  - cell "₱0.00" [ref=f1e606]
+                  - cell "₱65,000.00" [ref=f1e607]
+                  - cell "₱1,350.00" [ref=f1e608]
+                  - cell "₱1,625.00" [ref=f1e609]
+                  - cell "₱200.00" [ref=f1e610]
+                  - cell "₱13,906.00" [ref=f1e611]
+                  - cell "₱47,919.00" [ref=f1e612]
+  - generic [aria-hidden] [ref=f1e261]: "216"

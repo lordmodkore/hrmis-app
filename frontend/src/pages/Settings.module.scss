@@ -1,0 +1,219 @@
+@use '../styles/tokens' as *;
+
+.page { padding: $space-8; }
+.layout { display: flex; gap: $space-6; }
+
+.tabList {
+  width: 240px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.tab {
+  width: 100%;
+  height: 46px;
+  border-radius: $radius-sm;
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+  padding: 0 $space-4;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  color: $color-on-surface-variant;
+  transition: background-color 150ms, color 150ms;
+
+  &:hover { background: $color-surface-container-low; }
+
+  &.active {
+    background: $color-primary-light;
+    color: $color-primary-dark;
+    font-weight: 600;
+  }
+}
+
+.content {
+  flex: 1;
+  @include card;
+  padding: $space-8;
+}
+
+.sectionTitle {
+  font-family: $font-display;
+  font-size: 18px;
+  font-weight: 700;
+  color: $color-on-surface;
+  margin-bottom: $space-5;
+}
+
+.fieldGroup { display: flex; flex-direction: column; gap: $space-4; }
+.fieldGrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: $space-4; }
+
+.label {
+  font-size: 13px;
+  font-weight: 500;
+  color: $color-on-surface-variant;
+  margin-bottom: $space-2;
+  display: block;
+}
+
+.input {
+  width: 100%;
+  height: 44px;
+  padding: 0 $space-4;
+  border-radius: $radius-sm;
+  border: 1px solid $color-outline;
+  background: $color-surface;
+  font-size: 14px;
+  color: $color-on-surface;
+  outline: none;
+
+  &:focus { border-color: $color-primary; }
+}
+
+.inputSmall {
+  width: 150px;
+  height: 38px;
+  padding: 0 $space-3;
+  border-radius: $radius-sm;
+  border: 1px solid $color-outline;
+  background: $color-surface;
+  font-size: 13px;
+  color: $color-on-surface;
+  text-align: right;
+  outline: none;
+
+  &:focus { border-color: $color-primary; }
+}
+
+.inputNarrow {
+  width: 88px;
+  height: 38px;
+  padding: 0 $space-3;
+  border-radius: $radius-sm;
+  border: 1px solid $color-outline;
+  background: $color-surface;
+  font-size: 13px;
+  color: $color-on-surface;
+  text-align: right;
+  outline: none;
+
+  &:focus { border-color: $color-primary; }
+}
+
+.timeInput {
+  height: 38px;
+  padding: 0 $space-3;
+  border-radius: $radius-sm;
+  border: 1px solid $color-outline;
+  background: $color-surface;
+  font-size: 13px;
+  outline: none;
+}
+
+.timeRow {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  font-size: 13px;
+  color: $color-on-surface;
+}
+
+.settingRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: $space-4 0;
+  border-bottom: 1px solid $color-outline-variant;
+
+  &:last-child { border-bottom: none; }
+}
+
+.settingText { flex: 1; margin-right: $space-6; }
+.settingLabel { font-size: 14px; font-weight: 500; color: $color-on-surface; }
+.settingDesc { font-size: 13px; color: $color-on-surface-variant; margin-top: 2px; }
+.settingControl { flex-shrink: 0; }
+
+.segmented { display: flex; gap: $space-2; }
+
+.segment {
+  height: 38px;
+  padding: 0 $space-5;
+  border-radius: $radius-sm;
+  font-size: 13px;
+  cursor: pointer;
+  border: 1px solid $color-outline;
+  background: $color-surface;
+  color: $color-on-surface-variant;
+  font-weight: 500;
+  transition: background-color 150ms, color 150ms, border-color 150ms;
+
+  &.active {
+    background: $color-primary;
+    border-color: $color-primary;
+    color: $color-on-primary;
+    font-weight: 600;
+  }
+}
+
+.toggle {
+  width: 44px;
+  height: 24px;
+  border-radius: $radius-full;
+  border: none;
+  cursor: pointer;
+  position: relative;
+  background: $color-outline;
+  transition: background-color 150ms;
+
+  &.on { background: $color-primary; }
+}
+
+.knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 20px;
+  height: 20px;
+  border-radius: $radius-full;
+  background: #FFFFFF;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+  transition: transform 150ms;
+
+  .on & { transform: translateX(20px); }
+}
+
+.roleList { display: flex; flex-direction: column; gap: $space-3; }
+
+.roleRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: $space-3 0;
+  border-bottom: 1px solid $color-outline-variant;
+
+  &:last-child { border-bottom: none; }
+}
+
+.roleName { font-size: 14px; font-weight: 500; color: $color-on-surface; }
+.rolePerms { font-size: 12px; color: $color-on-surface-variant; margin-top: 2px; }
+.roleRight { display: flex; align-items: center; gap: $space-3; }
+.roleUsers { font-size: 13px; color: $color-on-surface-variant; }
+
+.editBtn {
+  height: 34px;
+  padding: 0 $space-3 + 2px;
+  border-radius: $radius-sm;
+  background: $color-surface;
+  border: 1px solid $color-outline;
+  font-size: 12px;
+  color: $color-on-surface-variant;
+  cursor: pointer;
+  transition: background-color 150ms;
+
+  &:hover { background: $color-surface-container-low; }
+}

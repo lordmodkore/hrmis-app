@@ -1,0 +1,44 @@
+@use '../styles/tokens' as *;
+
+.page { @include page; }
+
+.summaryGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: $space-5;
+}
+
+.summaryCard { @include stat-card; }
+.summaryLabel { font-size: 12.5px; font-weight: 500; color: $color-on-surface-variant; margin-bottom: $space-1; }
+.summaryValue { font-family: $font-display; font-size: 26px; font-weight: 800; letter-spacing: -0.01em; color: $color-on-surface; }
+.success { color: $color-success; }
+.warning { color: $color-warning; }
+.summaryMeta { font-size: 12px; color: $color-on-surface-variant; margin-top: $space-1; }
+
+.track {
+  height: 6px;
+  background: $color-outline-variant;
+  border-radius: $radius-full;
+  overflow: hidden;
+  margin-top: $space-2;
+}
+
+.fill { height: 100%; background: $color-success; border-radius: $radius-full; }
+
+.filterRow { @include filter-row; }
+
+.tableCard { @include table-card; }
+.table { @include table-base; }
+.th { @include th-base; }
+.row { @include row-hover; }
+.td { @include td-base; }
+
+.person { display: flex; align-items: center; gap: $space-3; }
+.avatar { @include row-avatar(38px); font-size: 12px; }
+.name { font-size: 14px; font-weight: 500; color: $color-on-surface; }
+.cellText { font-size: 13px; color: $color-on-surface; }
+.cellMuted { font-size: 13px; color: $color-on-surface-variant; }
+
+.stars { display: flex; align-items: center; gap: 2px; }
+.ratingValue { font-size: 13px; font-weight: 500; color: $color-on-surface; margin-left: $space-1; }
+.noRating { font-size: 13px; color: $color-on-surface-variant; }

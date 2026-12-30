@@ -1,0 +1,69 @@
+@use '../styles/tokens' as *;
+
+.page { @include page; }
+.header { @include header-row; }
+.headerLeft { display: flex; align-items: center; gap: $space-3; }
+
+.dateChip {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  height: 44px;
+  padding: 0 $space-4;
+  background: $color-surface;
+  border: 1px solid $color-outline;
+  border-radius: $radius-sm;
+  font-size: 13px;
+  color: $color-on-surface;
+
+  svg { color: $color-on-surface-variant; }
+}
+
+.exportBtn { @include secondary-button; }
+
+.summaryGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: $space-5;
+}
+
+.summaryCard {
+  @include card;
+  padding: $space-4 $space-5;
+  display: flex;
+  align-items: center;
+  gap: $space-4;
+}
+
+.summaryIcon {
+  width: 44px;
+  height: 44px;
+  border-radius: $radius-md;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: $font-display;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.present { background: #E3EFE6; color: #2F5E3E; }
+.late    { background: #F3E6C8; color: $color-warning; }
+.absent  { background: #F3DBD6; color: $color-error; }
+.onleave { background: #E3EAF0; color: $color-slate; }
+
+.summaryLabel { font-size: 14px; font-weight: 500; color: $color-on-surface; }
+
+.filterRow { @include filter-row; }
+
+.tableCard { @include table-card; }
+.table { @include table-base; }
+.th { @include th-base; }
+.row { @include row-hover; }
+.td { @include td-base; }
+
+.person { display: flex; align-items: center; gap: $space-3; }
+.avatar { @include row-avatar(38px); font-size: 12px; }
+.name { font-size: 14px; font-weight: 500; color: $color-on-surface; }
+.cellText { font-size: 13px; color: $color-on-surface; }
+.mono { font-size: 13px; color: $color-on-surface; font-family: monospace; }

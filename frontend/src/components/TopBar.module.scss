@@ -1,0 +1,94 @@
+@use '../styles/tokens' as *;
+
+.bar {
+  height: 72px;
+  background: $color-surface;
+  border-bottom: 1px solid $color-outline-variant;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 $space-8;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.title {
+  font-family: $font-display;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: $color-on-surface;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  background: $color-surface-container-low;
+  border-radius: $radius-sm;
+  padding: 0 $space-4;
+  height: 42px;
+  width: 288px;
+
+  svg { color: $color-on-surface-variant; flex-shrink: 0; }
+}
+
+.searchInput {
+  background: transparent;
+  border: none;
+  outline: none;
+  font-size: 14px;
+  color: $color-on-surface;
+  width: 100%;
+
+  &::placeholder { color: $color-on-surface-variant; }
+}
+
+.iconButton {
+  width: 42px;
+  height: 42px;
+  border-radius: $radius-full;
+  border: none;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  cursor: pointer;
+  color: $color-on-surface-variant;
+  transition: background-color 150ms;
+
+  &:hover { background: $color-surface-container-low; }
+}
+
+.dot {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 10px;
+  height: 10px;
+  background: $color-error;
+  border-radius: $radius-full;
+  border: 2px solid $color-surface;
+}
+
+.avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: $radius-full;
+  background: $color-primary;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: $color-on-primary;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}

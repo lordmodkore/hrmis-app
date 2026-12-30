@@ -1,0 +1,141 @@
+- generic [active] [ref=f7e1]:
+  - generic [ref=f7e3]:
+    - complementary [ref=f7e4]:
+      - generic [ref=f7e5]: HRMIS
+      - navigation [ref=f7e13]:
+        - link "Dashboard" [ref=f7e14] [cursor=pointer]:
+          - /url: "#/"
+        - link "Employees" [ref=f7e21] [cursor=pointer]:
+          - /url: "#/employees"
+        - link "Attendance" [ref=f7e28] [cursor=pointer]:
+          - /url: "#/attendance"
+        - link "Leave" [ref=f7e33] [cursor=pointer]:
+          - /url: "#/leave"
+        - link "Payroll" [ref=f7e37] [cursor=pointer]:
+          - /url: "#/payroll"
+        - link "Performance" [ref=f7e42] [cursor=pointer]:
+          - /url: "#/performance"
+        - link "Documents" [ref=f7e46] [cursor=pointer]:
+          - /url: "#/documents"
+        - link "Settings" [ref=f7e51] [cursor=pointer]:
+          - /url: "#/settings"
+        - link "Audit Logs" [ref=f7e56] [cursor=pointer]:
+          - /url: "#/audit-logs"
+      - button [ref=f7e60] [cursor=pointer]
+    - generic [ref=f7e63]:
+      - banner [ref=f7e64]:
+        - heading "Dashboard" [level=1] [ref=f7e65]
+        - generic [ref=f7e66]:
+          - textbox "Search..." [ref=f7e71]
+          - button [ref=f7e72] [cursor=pointer]
+          - generic [ref=f7e77] [cursor=pointer]: MS
+      - main [ref=f7e78]:
+        - generic [ref=f7e79]:
+          - generic [ref=f7e80]:
+            - generic [ref=f7e88]:
+              - generic [ref=f7e89]: Total Employees
+              - generic [ref=f7e90]: "247"
+            - generic [ref=f7e97]:
+              - generic [ref=f7e98]: Active Today
+              - generic [ref=f7e99]: "231"
+            - generic [ref=f7e106]:
+              - generic [ref=f7e107]: On Leave
+              - generic [ref=f7e108]: "8"
+            - generic [ref=f7e114]:
+              - generic [ref=f7e115]: Pending Leaves
+              - generic [ref=f7e116]: "3"
+            - generic [ref=f7e122]:
+              - generic [ref=f7e123]: Open Positions
+              - generic [ref=f7e124]: "5"
+            - generic [ref=f7e130]:
+              - generic [ref=f7e131]: New Hires (Month)
+              - generic [ref=f7e132]: "12"
+            - generic [ref=f7e138]:
+              - generic [ref=f7e139]: Attendance Rate
+              - generic [ref=f7e140]: 96.2%
+            - generic [ref=f7e146]:
+              - generic [ref=f7e147]: OT Hours (Month)
+              - generic [ref=f7e148]: "342"
+          - generic [ref=f7e149]:
+            - generic [ref=f7e150]:
+              - heading "Monthly Headcount" [level=3] [ref=f7e151]
+              - application [ref=f7e154]:
+                - generic [ref=f7e159]:
+                  - generic [ref=f7e160]:
+                    - generic [ref=f7e161]: Jun
+                    - generic [ref=f7e163]: Jul
+                    - generic [ref=f7e165]: Aug
+                    - generic [ref=f7e167]: Sep
+                    - generic [ref=f7e169]: Oct
+                    - generic [ref=f7e171]: Nov
+                  - generic [ref=f7e173]:
+                    - generic [ref=f7e174]: "216"
+                    - generic [ref=f7e176]: "224"
+                    - generic [ref=f7e178]: "232"
+                    - generic [ref=f7e180]: "240"
+                    - generic [ref=f7e182]: "248"
+            - generic [ref=f7e184]:
+              - heading "Department Distribution" [level=3] [ref=f7e185]
+              - generic [ref=f7e186]:
+                - application [ref=f7e188]
+                - generic [ref=f7e189]:
+                  - generic [ref=f7e190]:
+                    - generic [ref=f7e191]: Engineering
+                    - generic [ref=f7e194]: "82"
+                  - generic [ref=f7e195]:
+                    - generic [ref=f7e196]: Operations
+                    - generic [ref=f7e199]: "45"
+                  - generic [ref=f7e200]:
+                    - generic [ref=f7e201]: Finance
+                    - generic [ref=f7e204]: "38"
+                  - generic [ref=f7e205]:
+                    - generic [ref=f7e206]: Marketing
+                    - generic [ref=f7e209]: "35"
+                  - generic [ref=f7e210]:
+                    - generic [ref=f7e211]: HR
+                    - generic [ref=f7e214]: "28"
+                  - generic [ref=f7e215]:
+                    - generic [ref=f7e216]: Admin
+                    - generic [ref=f7e219]: "19"
+          - generic [ref=f7e220]:
+            - generic [ref=f7e221]:
+              - heading "Pending Leave Requests" [level=3] [ref=f7e222]
+              - generic [ref=f7e223] [cursor=pointer]: View all
+            - generic [ref=f7e224]:
+              - generic [ref=f7e225]:
+                - generic [ref=f7e226]:
+                  - generic [ref=f7e227]: PB
+                  - generic [ref=f7e228]:
+                    - generic [ref=f7e229]: Pedro Bautista
+                    - generic [ref=f7e230]: Sick Leave · 1 day
+                - generic [ref=f7e231]:
+                  - generic [ref=f7e232]: 2024-11-11
+                  - generic [ref=f7e233]: Pending
+                  - generic [ref=f7e234]:
+                    - button "Approve" [ref=f7e235] [cursor=pointer]
+                    - button "Decline" [ref=f7e236] [cursor=pointer]
+              - generic [ref=f7e237]:
+                - generic [ref=f7e238]:
+                  - generic [ref=f7e239]: MA
+                  - generic [ref=f7e240]:
+                    - generic [ref=f7e241]: Miguel Aquino
+                    - generic [ref=f7e242]: Service Incentive · 1 day
+                - generic [ref=f7e243]:
+                  - generic [ref=f7e244]: 2024-11-15
+                  - generic [ref=f7e245]: Pending
+                  - generic [ref=f7e246]:
+                    - button "Approve" [ref=f7e247] [cursor=pointer]
+                    - button "Decline" [ref=f7e248] [cursor=pointer]
+              - generic [ref=f7e249]:
+                - generic [ref=f7e250]:
+                  - generic [ref=f7e251]: JDC
+                  - generic [ref=f7e252]:
+                    - generic [ref=f7e253]: Juan Dela Cruz
+                    - generic [ref=f7e254]: Vacation Leave · 3 days
+                - generic [ref=f7e255]:
+                  - generic [ref=f7e256]: 2024-12-23
+                  - generic [ref=f7e257]: Pending
+                  - generic [ref=f7e258]:
+                    - button "Approve" [ref=f7e259] [cursor=pointer]
+                    - button "Decline" [ref=f7e260] [cursor=pointer]
+  - generic [aria-hidden] [ref=f7e261]: "216"

@@ -1,0 +1,16 @@
+@use '../styles/tokens' as *;
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: $radius-full;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.success { background: #E3EFE6; color: #2F5E3E; }
+.warning { background: #F3E6C8; color: #8A6508; }
+.error   { background: #F3DBD6; color: #8F362E; }
+.info    { background: #E6ECF2; color: #3D5A80; }
+.neutral { background: $color-surface-container; color: $color-on-surface-variant; }

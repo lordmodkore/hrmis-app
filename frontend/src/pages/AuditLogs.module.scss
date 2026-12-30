@@ -1,0 +1,23 @@
+@use '../styles/tokens' as *;
+
+.page { @include page; }
+.header { @include header-row; }
+.search { @include search-box(340px); }
+.searchInput { @include search-input; }
+.exportBtn { @include secondary-button; }
+
+.filterRow { @include filter-row; }
+
+.tableCard { @include table-card; }
+.table { @include table-base; }
+.th { @include th-base; }
+.row { @include row-hover; }
+.td { @include td-base; }
+
+.mono { font-size: 13px; color: $color-on-surface-variant; font-family: monospace; white-space: nowrap; }
+
+.person { display: flex; align-items: center; gap: $space-2; }
+.avatar { @include row-avatar(32px); font-size: 10.5px; }
+.name { font-size: 13px; font-weight: 500; color: $color-on-surface; }
+.cellText { font-size: 13px; color: $color-on-surface; }
+.detail { font-size: 13px; color: $color-on-surface-variant; max-width: 320px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

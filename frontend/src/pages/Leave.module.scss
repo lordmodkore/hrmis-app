@@ -1,0 +1,83 @@
+@use '../styles/tokens' as *;
+
+.page { @include page; }
+.header { @include header-row; }
+.fileBtn { @include primary-button; }
+
+.balanceGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: $space-5;
+}
+
+.balanceCard { @include stat-card; }
+.balanceLabel { font-size: 12.5px; font-weight: 500; color: $color-on-surface-variant; margin-bottom: $space-2; }
+
+.balanceValue {
+  display: flex;
+  align-items: flex-end;
+  gap: $space-1;
+  margin-bottom: $space-3;
+}
+
+.balanceNumber {
+  font-family: $font-display;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: $color-on-surface;
+}
+
+.balanceTotal { font-size: 13px; color: $color-on-surface-variant; margin-bottom: 2px; }
+
+.track {
+  height: 6px;
+  background: $color-outline-variant;
+  border-radius: $radius-full;
+  overflow: hidden;
+}
+
+.fill { height: 100%; border-radius: $radius-full; }
+
+.filterRow { @include filter-row; }
+
+.tableCard { @include table-card; }
+.table { @include table-base; }
+.th { @include th-base; }
+.row { @include row-hover; }
+.td { @include td-base; }
+
+.person { display: flex; align-items: center; gap: $space-3; }
+.avatar { @include row-avatar(38px); font-size: 12px; }
+.name { font-size: 14px; font-weight: 500; color: $color-on-surface; }
+.cellText { font-size: 13px; color: $color-on-surface; }
+.cellTextMedium { font-size: 13px; font-weight: 500; color: $color-on-surface; }
+.cellMuted { font-size: 13px; color: $color-on-surface-variant; }
+.reason { font-size: 13px; color: $color-on-surface-variant; max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.actions { display: flex; gap: $space-2; }
+
+.approve {
+  @include button-base;
+  height: 32px;
+  padding: 0 $space-3 + 2px;
+  border-radius: $radius-sm;
+  background: $color-success;
+  color: $color-on-primary;
+  font-size: 12.5px;
+
+  &:hover { opacity: 0.9; }
+}
+
+.decline {
+  @include button-base;
+  height: 32px;
+  padding: 0 $space-3 + 2px;
+  border-radius: $radius-sm;
+  background: $color-surface;
+  border: 1px solid $color-outline;
+  color: $color-on-surface-variant;
+  font-size: 12.5px;
+
+  &:hover { background: $color-surface-container-low; }
+}

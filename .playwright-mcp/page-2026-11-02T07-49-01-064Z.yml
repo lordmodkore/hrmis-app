@@ -1,0 +1,64 @@
+- generic [active] [ref=f7e1]:
+  - generic [ref=f7e3]:
+    - complementary [ref=f7e4]:
+      - generic [ref=f7e5]: HRMIS
+      - navigation [ref=f7e13]:
+        - link "Dashboard" [ref=f7e14] [cursor=pointer]:
+          - /url: "#/"
+        - link "Employees" [ref=f7e21] [cursor=pointer]:
+          - /url: "#/employees"
+        - link "Attendance" [ref=f7e28] [cursor=pointer]:
+          - /url: "#/attendance"
+        - link "Leave" [ref=f7e33] [cursor=pointer]:
+          - /url: "#/leave"
+        - link "Payroll" [ref=f7e37] [cursor=pointer]:
+          - /url: "#/payroll"
+        - link "Performance" [ref=f7e42] [cursor=pointer]:
+          - /url: "#/performance"
+        - link "Documents" [ref=f7e46] [cursor=pointer]:
+          - /url: "#/documents"
+        - link "Settings" [ref=f7e51] [cursor=pointer]:
+          - /url: "#/settings"
+        - link "Audit Logs" [ref=f7e56] [cursor=pointer]:
+          - /url: "#/audit-logs"
+      - button [ref=f7e60] [cursor=pointer]
+    - generic [ref=f7e63]:
+      - banner [ref=f7e64]:
+        - heading "Settings" [level=1] [ref=f7e535]
+        - generic [ref=f7e66]:
+          - textbox "Search..." [ref=f7e71]
+          - button [ref=f7e72] [cursor=pointer]
+          - generic [ref=f7e77] [cursor=pointer]: MS
+      - main [ref=f7e78]:
+        - generic [ref=f7e537]:
+          - generic [ref=f7e538]:
+            - button "Company" [ref=f7e539] [cursor=pointer]
+            - button "Payroll" [ref=f7e544] [cursor=pointer]
+            - button "Attendance" [ref=f7e547] [cursor=pointer]
+            - button "Roles & Access" [ref=f7e551] [cursor=pointer]
+            - button "Notifications" [ref=f7e554] [cursor=pointer]
+            - button "Appearance" [ref=f7e558] [cursor=pointer]
+          - generic [ref=f7e566]:
+            - heading "Company Information" [level=3] [ref=f7e567]
+            - generic [ref=f7e568]:
+              - generic [ref=f7e569]:
+                - generic [ref=f7e570]: Company Name
+                - textbox [ref=f7e571]: TechCorp Philippines Inc.
+              - generic [ref=f7e572]:
+                - generic [ref=f7e573]:
+                  - generic [ref=f7e574]: TIN
+                  - textbox [ref=f7e575]: 123-456-789-000
+                - generic [ref=f7e576]:
+                  - generic [ref=f7e577]: SSS Employer No.
+                  - textbox [ref=f7e578]: 34-1234567-8
+              - generic [ref=f7e579]:
+                - generic [ref=f7e580]:
+                  - generic [ref=f7e581]: PhilHealth No.
+                  - textbox [ref=f7e582]: 12-345678901-2
+                - generic [ref=f7e583]:
+                  - generic [ref=f7e584]: Pag-IBIG No.
+                  - textbox [ref=f7e585]: 1234-5678-9012
+              - generic [ref=f7e586]:
+                - generic [ref=f7e587]: Address
+                - textbox [ref=f7e588]: BGC, Taguig City, Metro Manila
+  - generic [aria-hidden] [ref=f7e261]: "216"

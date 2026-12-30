@@ -1,0 +1,180 @@
+- generic [active] [ref=f1e1]:
+  - generic [ref=f1e3]:
+    - complementary [ref=f1e4]:
+      - generic [ref=f1e5]: HRMIS
+      - navigation [ref=f1e13]:
+        - link "Dashboard" [ref=f1e14] [cursor=pointer]:
+          - /url: "#/"
+        - link "Employees" [ref=f1e21] [cursor=pointer]:
+          - /url: "#/employees"
+        - link "Attendance" [ref=f1e28] [cursor=pointer]:
+          - /url: "#/attendance"
+        - link "Leave" [ref=f1e33] [cursor=pointer]:
+          - /url: "#/leave"
+        - link "Payroll" [ref=f1e37] [cursor=pointer]:
+          - /url: "#/payroll"
+        - link "Performance" [ref=f1e42] [cursor=pointer]:
+          - /url: "#/performance"
+        - link "Documents" [ref=f1e46] [cursor=pointer]:
+          - /url: "#/documents"
+        - link "Settings" [ref=f1e51] [cursor=pointer]:
+          - /url: "#/settings"
+        - link "Audit Logs" [ref=f1e56] [cursor=pointer]:
+          - /url: "#/audit-logs"
+      - button [ref=f1e60]
+    - generic [ref=f1e63]:
+      - banner [ref=f1e64]:
+        - heading "Leave Management" [level=1] [ref=f1e262]
+        - generic [ref=f1e66]:
+          - textbox "Search..." [ref=f1e71]
+          - button [ref=f1e72]
+          - generic [ref=f1e77] [cursor=pointer]: MS
+      - main [ref=f1e78]:
+        - generic [ref=f1e263]:
+          - button "File Leave" [ref=f1e265] [cursor=pointer]
+          - generic [ref=f1e267]:
+            - generic [ref=f1e268]:
+              - generic [ref=f1e269]: Vacation Leave
+              - generic [ref=f1e270]:
+                - generic [ref=f1e271]: "10"
+                - generic [ref=f1e272]: / 15 days
+            - generic [ref=f1e275]:
+              - generic [ref=f1e276]: Sick Leave
+              - generic [ref=f1e277]:
+                - generic [ref=f1e278]: "12"
+                - generic [ref=f1e279]: / 15 days
+            - generic [ref=f1e282]:
+              - generic [ref=f1e283]: Service Incentive
+              - generic [ref=f1e284]:
+                - generic [ref=f1e285]: "4"
+                - generic [ref=f1e286]: / 5 days
+            - generic [ref=f1e289]:
+              - generic [ref=f1e290]: Maternity/Paternity
+              - generic [ref=f1e291]:
+                - generic [ref=f1e292]: "105"
+                - generic [ref=f1e293]: / 105 days
+          - generic [ref=f1e295]:
+            - button "All 7" [ref=f1e296] [cursor=pointer]:
+              - text: All
+              - generic [ref=f1e297]: "7"
+            - button "Pending 3" [ref=f1e298] [cursor=pointer]:
+              - text: Pending
+              - generic [ref=f1e299]: "3"
+            - button "Approved 3" [ref=f1e300] [cursor=pointer]:
+              - text: Approved
+              - generic [ref=f1e301]: "3"
+            - button "Rejected 1" [ref=f1e302] [cursor=pointer]:
+              - text: Rejected
+              - generic [ref=f1e303]: "1"
+          - generic [ref=f1e304]:
+            - button "All Types" [ref=f1e305] [cursor=pointer]
+            - button "Vacation Leave" [ref=f1e308] [cursor=pointer]
+            - button "Sick Leave" [ref=f1e309] [cursor=pointer]
+            - button "Maternity Leave" [ref=f1e310] [cursor=pointer]
+            - button "Service Incentive" [ref=f1e311] [cursor=pointer]
+          - table [ref=f1e313]:
+            - rowgroup [ref=f1e314]:
+              - row [ref=f1e315]:
+                - columnheader "Employee" [ref=f1e316]
+                - columnheader "Leave Type" [ref=f1e317]
+                - columnheader "Start Date" [ref=f1e318]
+                - columnheader "End Date" [ref=f1e319]
+                - columnheader "Days" [ref=f1e320]
+                - columnheader "Reason" [ref=f1e321]
+                - columnheader "Status" [ref=f1e322]
+                - columnheader [ref=f1e323]
+            - rowgroup [ref=f1e324]:
+              - row [ref=f1e325]:
+                - cell "AG Ana Garcia" [ref=f1e326]:
+                  - generic [ref=f1e327]:
+                    - generic [ref=f1e328]: AG
+                    - generic [ref=f1e329]: Ana Garcia
+                - cell "Vacation Leave" [ref=f1e330]
+                - cell "2024-11-04" [ref=f1e331]
+                - cell "2024-11-08" [ref=f1e332]
+                - cell "5" [ref=f1e333]
+                - cell "Family vacation in Boracay" [ref=f1e334]
+                - cell "Approved" [ref=f1e335]
+                - cell [ref=f1e337]
+              - row [ref=f1e338]:
+                - cell "PB Pedro Bautista" [ref=f1e339]:
+                  - generic [ref=f1e340]:
+                    - generic [ref=f1e341]: PB
+                    - generic [ref=f1e342]: Pedro Bautista
+                - cell "Sick Leave" [ref=f1e343]
+                - cell "2024-11-11" [ref=f1e344]
+                - cell "2024-11-11" [ref=f1e345]
+                - cell "1" [ref=f1e346]
+                - cell "Medical checkup" [ref=f1e347]
+                - cell "Pending" [ref=f1e348]
+                - cell [ref=f1e350]:
+                  - generic [ref=f1e351]:
+                    - button "Approve" [ref=f1e352] [cursor=pointer]
+                    - button "Decline" [ref=f1e353] [cursor=pointer]
+              - row [ref=f1e354]:
+                - cell "PV Patricia Villanueva" [ref=f1e355]:
+                  - generic [ref=f1e356]:
+                    - generic [ref=f1e357]: PV
+                    - generic [ref=f1e358]: Patricia Villanueva
+                - cell "Maternity Leave" [ref=f1e359]
+                - cell "2024-10-15" [ref=f1e360]
+                - cell "2025-01-23" [ref=f1e361]
+                - cell "105" [ref=f1e362]
+                - cell "Maternity leave" [ref=f1e363]
+                - cell "Approved" [ref=f1e364]
+                - cell [ref=f1e366]
+              - row [ref=f1e367]:
+                - cell "MA Miguel Aquino" [ref=f1e368]:
+                  - generic [ref=f1e369]:
+                    - generic [ref=f1e370]: MA
+                    - generic [ref=f1e371]: Miguel Aquino
+                - cell "Service Incentive" [ref=f1e372]
+                - cell "2024-11-15" [ref=f1e373]
+                - cell "2024-11-15" [ref=f1e374]
+                - cell "1" [ref=f1e375]
+                - cell "Personal errand" [ref=f1e376]
+                - cell "Pending" [ref=f1e377]
+                - cell [ref=f1e379]:
+                  - generic [ref=f1e380]:
+                    - button "Approve" [ref=f1e381] [cursor=pointer]
+                    - button "Decline" [ref=f1e382] [cursor=pointer]
+              - row [ref=f1e383]:
+                - cell "JDC Juan Dela Cruz" [ref=f1e384]:
+                  - generic [ref=f1e385]:
+                    - generic [ref=f1e386]: JDC
+                    - generic [ref=f1e387]: Juan Dela Cruz
+                - cell "Vacation Leave" [ref=f1e388]
+                - cell "2024-12-23" [ref=f1e389]
+                - cell "2024-12-27" [ref=f1e390]
+                - cell "3" [ref=f1e391]
+                - cell "Christmas holiday" [ref=f1e392]
+                - cell "Pending" [ref=f1e393]
+                - cell [ref=f1e395]:
+                  - generic [ref=f1e396]:
+                    - button "Approve" [ref=f1e397] [cursor=pointer]
+                    - button "Decline" [ref=f1e398] [cursor=pointer]
+              - row [ref=f1e399]:
+                - cell "CL Carmen Lim" [ref=f1e400]:
+                  - generic [ref=f1e401]:
+                    - generic [ref=f1e402]: CL
+                    - generic [ref=f1e403]: Carmen Lim
+                - cell "Sick Leave" [ref=f1e404]
+                - cell "2024-10-28" [ref=f1e405]
+                - cell "2024-10-29" [ref=f1e406]
+                - cell "2" [ref=f1e407]
+                - cell "Flu" [ref=f1e408]
+                - cell "Approved" [ref=f1e409]
+                - cell [ref=f1e411]
+              - row [ref=f1e412]:
+                - cell "JR Jose Reyes" [ref=f1e413]:
+                  - generic [ref=f1e414]:
+                    - generic [ref=f1e415]: JR
+                    - generic [ref=f1e416]: Jose Reyes
+                - cell "Vacation Leave" [ref=f1e417]
+                - cell "2024-11-01" [ref=f1e418]
+                - cell "2024-11-01" [ref=f1e419]
+                - cell "1" [ref=f1e420]
+                - cell "Conflict with deadline" [ref=f1e421]
+                - cell "Rejected" [ref=f1e422]
+                - cell [ref=f1e424]
+  - generic [aria-hidden] [ref=f1e261]: "216"

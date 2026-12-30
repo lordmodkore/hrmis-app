@@ -1,0 +1,66 @@
+@use '../styles/tokens' as *;
+
+.page { @include page; }
+.header { @include header-row; }
+.headerLeft { display: flex; align-items: center; gap: $space-3; }
+
+.dateChip {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  height: 44px;
+  padding: 0 $space-4;
+  background: $color-surface;
+  border: 1px solid $color-outline;
+  border-radius: $radius-sm;
+  font-size: 13px;
+  color: $color-on-surface;
+
+  svg { color: $color-on-surface-variant; }
+}
+
+.employeeCount { font-size: 13px; color: $color-on-surface-variant; }
+.actions { display: flex; align-items: center; gap: $space-3; }
+.exportBtn { @include secondary-button; }
+.runBtn { @include primary-button; }
+
+.summaryGrid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: $space-5;
+}
+
+.summaryCard { @include stat-card; }
+.summaryLabel { font-size: 12.5px; font-weight: 500; color: $color-on-surface-variant; margin-bottom: $space-1; }
+.summaryValue { font-family: $font-display; font-size: 19px; font-weight: 700; }
+
+.netPayCard {
+  background: $color-primary;
+  border-radius: $radius-md;
+  padding: $space-5 $space-6;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.netLabel { font-size: 13px; font-weight: 500; color: rgba(255, 255, 255, 0.75); }
+.netValue { font-family: $font-display; font-size: 30px; font-weight: 800; letter-spacing: -0.01em; color: $color-on-primary; }
+.netRight { text-align: right; }
+.netSubValue { font-family: $font-display; font-size: 21px; font-weight: 700; letter-spacing: -0.01em; color: $color-on-primary; }
+
+.tableCard { @include table-card; }
+.tableHeader { padding: $space-6 $space-6 $space-3; }
+.tableTitle { font-size: 15px; font-weight: 600; color: $color-on-surface; }
+.tableScroll { overflow-x: auto; }
+.table { @include table-base; }
+.th { @include th-base; white-space: nowrap; }
+.row { @include row-hover; }
+.td { @include td-base; }
+
+.person { display: flex; align-items: center; gap: $space-3; }
+.avatar { @include row-avatar(36px); font-size: 11.5px; }
+.name { font-size: 13px; font-weight: 500; color: $color-on-surface; }
+.cellText { font-size: 13px; color: $color-on-surface; }
+.cellBold { font-size: 13px; font-weight: 500; color: $color-on-surface; }
+.deduction { font-size: 13px; color: $color-error; }
+.net { font-size: 13px; font-weight: 600; color: $color-success; }

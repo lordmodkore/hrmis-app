@@ -1,0 +1,101 @@
+@use '../styles/tokens' as *;
+
+.sidebar {
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  background: $color-surface;
+  border-right: 1px solid $color-outline-variant;
+  display: flex;
+  flex-direction: column;
+  width: 272px;
+  transition: width 200ms;
+  flex-shrink: 0;
+
+  &.collapsed {
+    width: 80px;
+  }
+}
+
+.logo {
+  height: 72px;
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+  padding: 0 $space-6;
+  border-bottom: 1px solid $color-outline-variant;
+}
+
+.mark {
+  width: 34px;
+  height: 34px;
+  border-radius: $radius-sm;
+  background: $color-primary;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: $color-on-primary;
+}
+
+.wordmark {
+  font-family: $font-display;
+  font-weight: 700;
+  font-size: 17px;
+  letter-spacing: -0.01em;
+  color: $color-on-surface;
+}
+
+.nav {
+  flex: 1;
+  padding: $space-5 $space-4;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+  height: 46px;
+  padding: 0 $space-4;
+  border-radius: $radius-sm;
+  font-size: 14px;
+  font-weight: 500;
+  color: $color-on-surface-variant;
+  text-decoration: none;
+  transition: background-color 150ms, color 150ms;
+
+  svg { flex-shrink: 0; }
+
+  &:hover {
+    background: $color-surface-dim;
+    color: $color-on-surface;
+  }
+
+  &.active {
+    background: $color-primary-light;
+    color: $color-primary-dark;
+    font-weight: 600;
+  }
+}
+
+.toggle {
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-top: 1px solid $color-outline-variant;
+  background: transparent;
+  color: $color-on-surface-variant;
+  cursor: pointer;
+  transition: background-color 150ms, color 150ms;
+
+  &:hover {
+    background: $color-surface-dim;
+    color: $color-on-surface;
+  }
+}

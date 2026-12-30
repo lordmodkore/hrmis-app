@@ -1,0 +1,176 @@
+// Design tokens — Claude-inspired warm palette
+
+$font-sans: 'Inter', 'Segoe UI', sans-serif;
+$font-display: 'Source Serif 4', Georgia, serif;
+
+$color-primary: #D97757;
+$color-primary-light: #F3E1D4;
+$color-primary-dark: #BC5D3A;
+$color-on-primary: #FFFFFF;
+
+$color-surface: #FFFFFF;
+$color-surface-dim: #F5F2EA;
+$color-surface-container: #EEE8DC;
+$color-surface-container-low: #F5F2EA;
+
+$color-on-surface: #241F1A;
+$color-on-surface-variant: #746D61;
+
+$color-outline: #E2DBCC;
+$color-outline-variant: #ECE6D9;
+
+$color-error: #B3433A;
+$color-success: #3F7D54;
+$color-warning: #B8860B;
+$color-green: #4F9565;
+$color-purple: #7C5CC4;
+$color-slate: #5C7C99;
+
+$radius-sm: 8px;
+$radius-md: 12px;
+$radius-lg: 16px;
+$radius-full: 999px;
+
+$space-1: 4px;
+$space-2: 8px;
+$space-3: 12px;
+$space-4: 16px;
+$space-5: 20px;
+$space-6: 24px;
+$space-8: 32px;
+
+@mixin card {
+  background: $color-surface;
+  border: 1px solid $color-outline-variant;
+  border-radius: $radius-md;
+}
+
+@mixin button-base {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $space-2;
+  font-family: $font-sans;
+  font-weight: 500;
+  cursor: pointer;
+  border: none;
+  transition: background-color 150ms, color 150ms, border-color 150ms, opacity 150ms;
+  white-space: nowrap;
+}
+
+@mixin page {
+  padding: $space-8;
+  display: flex;
+  flex-direction: column;
+  gap: $space-6;
+}
+
+@mixin header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@mixin filter-row {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  flex-wrap: wrap;
+}
+
+@mixin search-box($width: 320px) {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  background: $color-surface-container-low;
+  border-radius: $radius-sm;
+  height: 42px;
+  padding: 0 $space-4;
+  width: $width;
+
+  svg { color: $color-on-surface-variant; flex-shrink: 0; }
+}
+
+@mixin search-input {
+  background: transparent;
+  border: none;
+  outline: none;
+  font-size: 14px;
+  color: $color-on-surface;
+  width: 100%;
+
+  &::placeholder { color: $color-on-surface-variant; }
+}
+
+@mixin primary-button {
+  @include button-base;
+  height: 44px;
+  padding: 0 $space-5;
+  border-radius: $radius-sm;
+  background: $color-primary;
+  color: $color-on-primary;
+  font-size: 13.5px;
+
+  &:hover { opacity: 0.92; }
+}
+
+@mixin secondary-button {
+  @include button-base;
+  height: 44px;
+  padding: 0 $space-5;
+  border-radius: $radius-sm;
+  background: $color-surface;
+  border: 1px solid $color-outline;
+  color: $color-on-surface;
+  font-size: 13.5px;
+
+  &:hover { background: $color-surface-container-low; }
+}
+
+@mixin stat-card {
+  @include card;
+  padding: $space-5;
+}
+
+@mixin table-card {
+  @include card;
+  overflow: hidden;
+}
+
+@mixin table-base {
+  width: 100%;
+  text-align: left;
+  border-collapse: collapse;
+}
+
+@mixin th-base {
+  font-size: 13px;
+  font-weight: 600;
+  color: $color-on-surface-variant;
+  padding: $space-4 $space-6;
+  border-bottom: 1px solid $color-outline-variant;
+}
+
+@mixin td-base {
+  padding: $space-4 $space-6;
+  border-bottom: 1px solid $color-outline-variant;
+}
+
+@mixin row-hover {
+  transition: background-color 150ms;
+  &:hover { background: $color-surface-dim; }
+  &:last-child td { border-bottom: none; }
+}
+
+@mixin row-avatar($size: 36px) {
+  width: $size;
+  height: $size;
+  border-radius: $radius-full;
+  background: $color-primary-light;
+  color: $color-primary-dark;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  flex-shrink: 0;
+}

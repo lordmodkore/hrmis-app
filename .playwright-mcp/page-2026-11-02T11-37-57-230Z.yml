@@ -1,0 +1,236 @@
+- generic [ref=f8e3]:
+  - complementary [ref=f8e4]:
+    - generic [ref=f8e5]: HRMIS
+    - navigation [ref=f8e13]:
+      - link "Dashboard" [ref=f8e14] [cursor=pointer]:
+        - /url: "#/"
+      - link "Employees" [ref=f8e21] [cursor=pointer]:
+        - /url: "#/employees"
+      - link "Attendance" [ref=f8e28] [cursor=pointer]:
+        - /url: "#/attendance"
+      - link "Leave" [ref=f8e33] [cursor=pointer]:
+        - /url: "#/leave"
+      - link "Payroll" [ref=f8e37] [cursor=pointer]:
+        - /url: "#/payroll"
+      - link "Performance" [ref=f8e42] [cursor=pointer]:
+        - /url: "#/performance"
+      - link "Documents" [ref=f8e46] [cursor=pointer]:
+        - /url: "#/documents"
+      - link "Settings" [ref=f8e51] [cursor=pointer]:
+        - /url: "#/settings"
+      - link "Audit Logs" [ref=f8e56] [cursor=pointer]:
+        - /url: "#/audit-logs"
+    - button [ref=f8e60] [cursor=pointer]
+  - generic [ref=f8e63]:
+    - banner [ref=f8e64]:
+      - heading "Employees" [level=1] [ref=f8e65]
+      - generic [ref=f8e66]:
+        - textbox "Search..." [ref=f8e71]
+        - button [ref=f8e72] [cursor=pointer]
+        - generic [ref=f8e77] [cursor=pointer]: MS
+    - main [ref=f8e78]:
+      - generic [ref=f8e79]:
+        - generic [ref=f8e80]:
+          - textbox "Search employees..." [ref=f8e85]
+          - generic [ref=f8e86]:
+            - button "Export" [ref=f8e87] [cursor=pointer]
+            - button "Add Employee" [ref=f8e91] [cursor=pointer]
+        - generic [ref=f8e93]:
+          - button "All 12" [ref=f8e94] [cursor=pointer]:
+            - text: All
+            - generic [ref=f8e95]: "12"
+          - button "Active 8" [ref=f8e96] [cursor=pointer]:
+            - text: Active
+            - generic [ref=f8e97]: "8"
+          - button "On Leave 2" [ref=f8e98] [cursor=pointer]:
+            - text: On Leave
+            - generic [ref=f8e99]: "2"
+          - button "Probation 2" [ref=f8e100] [cursor=pointer]:
+            - text: Probation
+            - generic [ref=f8e101]: "2"
+        - generic [ref=f8e102]:
+          - button "All" [ref=f8e103] [cursor=pointer]
+          - button "Engineering" [ref=f8e106] [cursor=pointer]
+          - button "HR" [ref=f8e107] [cursor=pointer]
+          - button "Finance" [ref=f8e108] [cursor=pointer]
+          - button "Marketing" [ref=f8e109] [cursor=pointer]
+          - button "Operations" [ref=f8e110] [cursor=pointer]
+        - table [ref=f8e112]:
+          - rowgroup [ref=f8e113]:
+            - row [ref=f8e114]:
+              - columnheader "Employee" [ref=f8e115]
+              - columnheader "ID" [ref=f8e116]
+              - columnheader "Department" [ref=f8e117]
+              - columnheader "Position" [ref=f8e118]
+              - columnheader "Status" [ref=f8e119]
+              - columnheader "Date Hired" [ref=f8e120]
+              - columnheader [ref=f8e121]
+          - rowgroup [ref=f8e122]:
+            - row [ref=f8e123]:
+              - cell "JD Juan Dela Cruz juan.delacruz@company.ph" [ref=f8e124]:
+                - generic [ref=f8e125]:
+                  - generic [ref=f8e126]: JD
+                  - generic [ref=f8e127]:
+                    - generic [ref=f8e128]: Juan Dela Cruz
+                    - generic [ref=f8e129]: juan.delacruz@company.ph
+              - cell "EMP-0001" [ref=f8e130]
+              - cell "Engineering" [ref=f8e131]
+              - cell "Senior Developer" [ref=f8e132]
+              - cell "Active" [ref=f8e133]
+              - cell "2021-03-15" [ref=f8e135]
+              - cell [ref=f8e136]:
+                - button [ref=f8e137] [cursor=pointer]
+            - row [ref=f8e142]:
+              - cell "MS Maria Santos maria.santos@company.ph" [ref=f8e143]:
+                - generic [ref=f8e144]:
+                  - generic [ref=f8e145]: MS
+                  - generic [ref=f8e146]:
+                    - generic [ref=f8e147]: Maria Santos
+                    - generic [ref=f8e148]: maria.santos@company.ph
+              - cell "EMP-0002" [ref=f8e149]
+              - cell "HR" [ref=f8e150]
+              - cell "HR Manager" [ref=f8e151]
+              - cell "Active" [ref=f8e152]
+              - cell "2019-08-01" [ref=f8e154]
+              - cell [ref=f8e155]:
+                - button [ref=f8e156] [cursor=pointer]
+            - row [ref=f8e161]:
+              - cell "JR Jose Reyes jose.reyes@company.ph" [ref=f8e162]:
+                - generic [ref=f8e163]:
+                  - generic [ref=f8e164]: JR
+                  - generic [ref=f8e165]:
+                    - generic [ref=f8e166]: Jose Reyes
+                    - generic [ref=f8e167]: jose.reyes@company.ph
+              - cell "EMP-0003" [ref=f8e168]
+              - cell "Finance" [ref=f8e169]
+              - cell "Accountant" [ref=f8e170]
+              - cell "Active" [ref=f8e171]
+              - cell "2022-01-10" [ref=f8e173]
+              - cell [ref=f8e174]:
+                - button [ref=f8e175] [cursor=pointer]
+            - row [ref=f8e180]:
+              - cell "AG Ana Garcia ana.garcia@company.ph" [ref=f8e181]:
+                - generic [ref=f8e182]:
+                  - generic [ref=f8e183]: AG
+                  - generic [ref=f8e184]:
+                    - generic [ref=f8e185]: Ana Garcia
+                    - generic [ref=f8e186]: ana.garcia@company.ph
+              - cell "EMP-0004" [ref=f8e187]
+              - cell "Marketing" [ref=f8e188]
+              - cell "Marketing Lead" [ref=f8e189]
+              - cell "On leave" [ref=f8e190]
+              - cell "2020-06-22" [ref=f8e192]
+              - cell [ref=f8e193]:
+                - button [ref=f8e194] [cursor=pointer]
+            - row [ref=f8e199]:
+              - cell "PB Pedro Bautista pedro.bautista@company.ph" [ref=f8e200]:
+                - generic [ref=f8e201]:
+                  - generic [ref=f8e202]: PB
+                  - generic [ref=f8e203]:
+                    - generic [ref=f8e204]: Pedro Bautista
+                    - generic [ref=f8e205]: pedro.bautista@company.ph
+              - cell "EMP-0005" [ref=f8e206]
+              - cell "Engineering" [ref=f8e207]
+              - cell "Junior Developer" [ref=f8e208]
+              - cell "Probation" [ref=f8e209]
+              - cell "2024-09-01" [ref=f8e211]
+              - cell [ref=f8e212]:
+                - button [ref=f8e213] [cursor=pointer]
+            - row [ref=f8e218]:
+              - cell "CL Carmen Lim carmen.lim@company.ph" [ref=f8e219]:
+                - generic [ref=f8e220]:
+                  - generic [ref=f8e221]: CL
+                  - generic [ref=f8e222]:
+                    - generic [ref=f8e223]: Carmen Lim
+                    - generic [ref=f8e224]: carmen.lim@company.ph
+              - cell "EMP-0006" [ref=f8e225]
+              - cell "Operations" [ref=f8e226]
+              - cell "Operations Manager" [ref=f8e227]
+              - cell "Active" [ref=f8e228]
+              - cell "2018-11-15" [ref=f8e230]
+              - cell [ref=f8e231]:
+                - button [ref=f8e232] [cursor=pointer]
+            - row [ref=f8e237]:
+              - cell "RT Ricardo Tan ricardo.tan@company.ph" [ref=f8e238]:
+                - generic [ref=f8e239]:
+                  - generic [ref=f8e240]: RT
+                  - generic [ref=f8e241]:
+                    - generic [ref=f8e242]: Ricardo Tan
+                    - generic [ref=f8e243]: ricardo.tan@company.ph
+              - cell "EMP-0007" [ref=f8e244]
+              - cell "Engineering" [ref=f8e245]
+              - cell "Tech Lead" [ref=f8e246]
+              - cell "Active" [ref=f8e247]
+              - cell "2020-02-03" [ref=f8e249]
+              - cell [ref=f8e250]:
+                - button [ref=f8e251] [cursor=pointer]
+            - row [ref=f8e256]:
+              - cell "LM Luz Mendoza luz.mendoza@company.ph" [ref=f8e257]:
+                - generic [ref=f8e258]:
+                  - generic [ref=f8e259]: LM
+                  - generic [ref=f8e260]:
+                    - generic [ref=f8e261]: Luz Mendoza
+                    - generic [ref=f8e262]: luz.mendoza@company.ph
+              - cell "EMP-0008" [ref=f8e263]
+              - cell "Finance" [ref=f8e264]
+              - cell "Finance Director" [ref=f8e265]
+              - cell "Active" [ref=f8e266]
+              - cell "2017-05-20" [ref=f8e268]
+              - cell [ref=f8e269]:
+                - button [ref=f8e270] [cursor=pointer]
+            - row [ref=f8e275]:
+              - cell "MA Miguel Aquino miguel.aquino@company.ph" [ref=f8e276]:
+                - generic [ref=f8e277]:
+                  - generic [ref=f8e278]: MA
+                  - generic [ref=f8e279]:
+                    - generic [ref=f8e280]: Miguel Aquino
+                    - generic [ref=f8e281]: miguel.aquino@company.ph
+              - cell "EMP-0009" [ref=f8e282]
+              - cell "Marketing" [ref=f8e283]
+              - cell "Content Specialist" [ref=f8e284]
+              - cell "Active" [ref=f8e285]
+              - cell "2023-04-12" [ref=f8e287]
+              - cell [ref=f8e288]:
+                - button [ref=f8e289] [cursor=pointer]
+            - row [ref=f8e294]:
+              - cell "RF Rosa Fernandez rosa.fernandez@company.ph" [ref=f8e295]:
+                - generic [ref=f8e296]:
+                  - generic [ref=f8e297]: RF
+                  - generic [ref=f8e298]:
+                    - generic [ref=f8e299]: Rosa Fernandez
+                    - generic [ref=f8e300]: rosa.fernandez@company.ph
+              - cell "EMP-0010" [ref=f8e301]
+              - cell "HR" [ref=f8e302]
+              - cell "Recruiter" [ref=f8e303]
+              - cell "Probation" [ref=f8e304]
+              - cell "2024-10-01" [ref=f8e306]
+              - cell [ref=f8e307]:
+                - button [ref=f8e308] [cursor=pointer]
+            - row [ref=f8e313]:
+              - cell "AC Angelo Cruz angelo.cruz@company.ph" [ref=f8e314]:
+                - generic [ref=f8e315]:
+                  - generic [ref=f8e316]: AC
+                  - generic [ref=f8e317]:
+                    - generic [ref=f8e318]: Angelo Cruz
+                    - generic [ref=f8e319]: angelo.cruz@company.ph
+              - cell "EMP-0011" [ref=f8e320]
+              - cell "Engineering" [ref=f8e321]
+              - cell "QA Engineer" [ref=f8e322]
+              - cell "Active" [ref=f8e323]
+              - cell "2022-07-18" [ref=f8e325]
+              - cell [ref=f8e326]:
+                - button [ref=f8e327] [cursor=pointer]
+            - row [ref=f8e332]:
+              - cell "PV Patricia Villanueva patricia.villanueva@company.ph" [ref=f8e333]:
+                - generic [ref=f8e334]:
+                  - generic [ref=f8e335]: PV
+                  - generic [ref=f8e336]:
+                    - generic [ref=f8e337]: Patricia Villanueva
+                    - generic [ref=f8e338]: patricia.villanueva@company.ph
+              - cell "EMP-0012" [ref=f8e339]
+              - cell "Operations" [ref=f8e340]
+              - cell "Admin Assistant" [ref=f8e341]
+              - cell "On leave" [ref=f8e342]
+              - cell "2021-09-05" [ref=f8e344]
+              - cell [ref=f8e345]:
+                - button [ref=f8e346] [cursor=pointer]

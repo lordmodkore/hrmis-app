@@ -1,0 +1,33 @@
+@use '../styles/tokens' as *;
+
+.pill {
+  @include button-base;
+  height: 36px;
+  padding: 0 $space-4 + 2px;
+  border-radius: $radius-full;
+  font-size: 13px;
+  border: 1px solid $color-outline;
+  background: $color-surface;
+  color: $color-on-surface-variant;
+  flex-shrink: 0;
+
+  &.active {
+    background: $color-primary;
+    border-color: $color-primary;
+    color: $color-on-primary;
+    font-weight: 600;
+  }
+}
+
+.count {
+  font-size: 11px;
+  padding: 1px 7px;
+  border-radius: 10px;
+  background: $color-surface-container-low;
+  color: $color-on-surface-variant;
+
+  .active & {
+    background: rgba(255, 255, 255, 0.22);
+    color: $color-on-primary;
+  }
+}
