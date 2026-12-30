@@ -1,0 +1,132 @@
+@use '../styles/tokens' as *;
+
+.page {
+  flex: 1;
+  min-width: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: $space-6 $space-4;
+  background: $color-surface-dim;
+}
+
+.panel {
+  @include card;
+  width: 100%;
+  max-width: 400px;
+  padding: $space-8;
+
+  @media (max-width: 480px) { padding: $space-6; }
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+  margin-bottom: $space-6;
+}
+
+.mark {
+  width: 34px;
+  height: 34px;
+  border-radius: $radius-sm;
+  background: $color-primary;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: $color-on-primary;
+}
+
+.wordmark {
+  font-family: $font-display;
+  font-weight: 700;
+  font-size: 17px;
+  letter-spacing: -0.01em;
+}
+
+.title {
+  font-family: $font-display;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin-bottom: $space-5;
+}
+
+.text {
+  font-size: 14px;
+  line-height: 1.5;
+  color: $color-on-surface-variant;
+  margin-bottom: $space-5;
+}
+
+.error, .notice {
+  font-size: 14px;
+  line-height: 1.5;
+  padding: $space-3 $space-4;
+  margin-bottom: $space-5;
+  border: 1px solid $color-outline;
+  border-radius: $radius-sm;
+  background: $color-surface-container-low;
+}
+
+.error {
+  color: $color-error;
+  border-color: $color-error;
+  background: $color-surface;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: $space-5;
+}
+
+.field { display: flex; flex-direction: column; }
+
+.label {
+  font-size: 13px;
+  font-weight: 500;
+  color: $color-on-surface-variant;
+  margin-bottom: $space-2;
+}
+
+.input {
+  width: 100%;
+  height: 44px;
+  padding: 0 $space-4;
+  border-radius: $radius-sm;
+  border: 1px solid $color-outline;
+  background: $color-surface;
+  font-size: 16px; // iOS Safari zooms the page into smaller inputs.
+  color: $color-on-surface;
+
+  &[aria-invalid='true'] { border-color: $color-error; }
+}
+
+.fieldError {
+  font-size: 13px;
+  color: $color-error;
+  margin-top: $space-2;
+}
+
+.submit {
+  @include primary-button;
+  width: 100%;
+
+  &:disabled { opacity: 0.6; cursor: default; }
+}
+
+.secondary {
+  @include secondary-button;
+  width: 100%;
+  margin-top: $space-3;
+}
+
+.input, .submit, .secondary {
+  &:focus-visible {
+    outline: 2px solid $color-primary-dark;
+    outline-offset: 2px;
+  }
+}

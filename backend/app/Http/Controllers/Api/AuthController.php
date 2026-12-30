@@ -9,6 +9,8 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 
 class AuthController extends Controller
@@ -23,6 +25,21 @@ class AuthController extends Controller
             'password' => 'required|string',
         ]);
 
+        // Five failed attempts a minute per account and address.
+        $throttleKey = 'login:'.Str::transliterate(Str::lower($request->email)).'|'.$request->ip();
+
+        if (RateLimiter::tooManyAttempts($throttleKey, 5)) {
+            $seconds = RateLimiter::availableIn($throttleKey);
+
+            return response()->json(
+                ['message' => "Too many sign-in attempts. Try again in {$seconds} seconds."],
+                429,
+                ['Retry-After' => $seconds],
+            );
+        }
+
+        RateLimiter::hit($throttleKey);
+
         $user = User::where('email', $request->email)->first();
 
         if (! $user || ! Hash::check($request->password, $user->password)) {
@@ -30,6 +47,8 @@ class AuthController extends Controller
                 'email' => ['The provided credentials are incorrect.'],
             ]);
         }
+
+        RateLimiter::clear($throttleKey);
 
         $token = $user->createToken('hrmis-token')->plainTextToken;
 
