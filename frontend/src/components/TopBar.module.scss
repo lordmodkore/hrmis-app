@@ -92,3 +92,26 @@
   font-weight: 600;
   cursor: pointer;
 }
+
+.logout {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  height: 42px;
+  padding: 0 $space-4;
+  border: 1px solid $color-outline;
+  border-radius: $radius-sm;
+  background: $color-surface;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  color: $color-on-surface;
+  white-space: nowrap;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 150ms;
+
+  svg { flex-shrink: 0; }
+
+  &:hover { background: $color-surface-container-low; }
+}
