@@ -1,5 +1,6 @@
+import type { Ref } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Bell, LogOut, Search } from 'lucide-react';
+import { Bell, LogOut, Menu, Search } from 'lucide-react';
 import { useAuth } from '../auth/AuthContext';
 import styles from './TopBar.module.scss';
 
@@ -9,7 +10,15 @@ function initials(name: string): string {
   return letters.map(word => Array.from(word)[0] ?? '').join('').toUpperCase();
 }
 
-export default function TopBar({ title, userName }: { title: string; userName: string }) {
+interface TopBarProps {
+  title: string;
+  userName: string;
+  menuOpen: boolean;
+  menuButtonRef: Ref<HTMLButtonElement>;
+  onOpenMenu: () => void;
+}
+
+export default function TopBar({ title, userName, menuOpen, menuButtonRef, onOpenMenu }: TopBarProps) {
   const { signOut } = useAuth();
   const navigate = useNavigate();
 
@@ -20,13 +29,24 @@ export default function TopBar({ title, userName }: { title: string; userName: s
 
   return (
     <header className={styles.bar}>
+      <button
+        ref={menuButtonRef}
+        type="button"
+        className={`${styles.iconButton} ${styles.menuButton}`}
+        onClick={onOpenMenu}
+        aria-label="Open menu"
+        aria-expanded={menuOpen}
+        aria-controls="main-menu"
+      >
+        <Menu size={22} />
+      </button>
       <h1 className={styles.title}>{title}</h1>
       <div className={styles.actions}>
         <div className={styles.search}>
           <Search size={18} />
           <input type="text" placeholder="Search..." className={styles.searchInput} />
         </div>
-        <button className={styles.iconButton}>
+        <button className={`${styles.iconButton} ${styles.bell}`}>
           <Bell size={20} />
           <span className={styles.dot}></span>
         </button>

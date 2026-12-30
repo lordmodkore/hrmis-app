@@ -1,19 +1,7 @@
 import { expect, test } from '@playwright/test';
 import {
-  API, expectLoginPage, logoutButton, signIn, storedToken,
+  API, expectLoginPage, logoutButton, routes, signIn, storedToken,
 } from './helpers';
-
-const routes = [
-  '/#/',
-  '/#/employees',
-  '/#/attendance',
-  '/#/leave',
-  '/#/payroll',
-  '/#/performance',
-  '/#/documents',
-  '/#/settings',
-  '/#/audit-logs',
-];
 
 test('shows the logout button on every page', async ({ page }) => {
   await signIn(page);

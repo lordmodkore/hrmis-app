@@ -39,6 +39,10 @@ $space-5: 20px;
 $space-6: 24px;
 $space-8: 32px;
 
+// Below this the top bar no longer fits beside the sidebar, so the sidebar
+// becomes a drawer. src/App.tsx repeats the value.
+$sidebar-min-viewport: 768px;
+
 @mixin card {
   background: $color-surface;
   border: 1px solid $color-outline-variant;

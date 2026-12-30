@@ -7,6 +7,18 @@ export const TOKEN_KEY = 'hrmis.auth.token';
 export const ADMIN = { email: 'admin@hrmis.local', password: 'password' };
 export const HR = { email: 'hr@hrmis.local', password: 'password' };
 
+export const routes = [
+  '/#/',
+  '/#/employees',
+  '/#/attendance',
+  '/#/leave',
+  '/#/payroll',
+  '/#/performance',
+  '/#/documents',
+  '/#/settings',
+  '/#/audit-logs',
+];
+
 export const emailField = (page: Page) => page.getByLabel('Email');
 export const passwordField = (page: Page) => page.getByLabel('Password');
 export const signInButton = (page: Page) => page.getByRole('button', { name: 'Sign in' });

@@ -11,6 +11,7 @@
   position: sticky;
   top: 0;
   z-index: 10;
+  container-type: inline-size;
 }
 
 .title {
@@ -19,11 +20,14 @@
   font-weight: 700;
   letter-spacing: -0.01em;
   color: $color-on-surface;
+  white-space: nowrap;
 }
 
 .actions {
   display: flex;
   align-items: center;
+  min-width: 0;
+  margin-left: $space-3;
   gap: $space-3;
 }
 
@@ -36,6 +40,7 @@
   padding: 0 $space-4;
   height: 42px;
   width: 288px;
+  min-width: 0;
 
   svg { color: $color-on-surface-variant; flex-shrink: 0; }
 }
@@ -54,6 +59,7 @@
 .iconButton {
   width: 42px;
   height: 42px;
+  flex-shrink: 0;
   border-radius: $radius-full;
   border: none;
   background: transparent;
@@ -82,6 +88,7 @@
 .avatar {
   width: 38px;
   height: 38px;
+  flex-shrink: 0;
   border-radius: $radius-full;
   background: $color-primary;
   display: flex;
@@ -114,4 +121,54 @@
   svg { flex-shrink: 0; }
 
   &:hover { background: $color-surface-container-low; }
+}
+
+.menuButton { display: none; }
+
+// The search box shrinks first. Once too small to be useful, it goes.
+@container (max-width: 600px) {
+  .search { display: none; }
+}
+
+@media (max-width: #{$sidebar-min-viewport - 1px}) {
+  .bar { padding: 0 $space-3; }
+
+  .menuButton { display: flex; }
+
+  .iconButton {
+    width: 44px;
+    height: 44px;
+  }
+
+  .title {
+    flex: 1;
+    min-width: 0;
+    margin-left: $space-1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 17px;
+  }
+
+  .search { display: none; }
+
+  .actions {
+    flex-shrink: 0;
+    gap: $space-1;
+    margin-left: $space-1;
+  }
+
+  // Icon only. The button keeps its "Log out" label.
+  .logout {
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+
+    span { display: none; }
+  }
+}
+
+// Not enough room for the bell next to "Leave Management".
+@container (max-width: 345px) {
+  .bell { display: none; }
 }
