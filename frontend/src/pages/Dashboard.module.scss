@@ -1,24 +1,77 @@
 @use '../styles/tokens' as *;
 
+@mixin focus-ring {
+  &:focus-visible {
+    outline: 2px solid $color-primary-dark;
+    outline-offset: 2px;
+  }
+}
+
+// Breakpoints follow the content width, which changes when the sidebar collapses
 .page {
-  padding: $space-8;
+  @include page;
+  container-type: inline-size;
+}
+
+.header {
+  @include header-row;
+  flex-wrap: wrap;
+  gap: $space-4;
+}
+
+.heading {
+  font-family: $font-display;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: $color-on-surface;
+}
+
+.today {
+  margin-top: $space-1;
+  font-size: 13.5px;
+  color: $color-on-surface-variant;
+}
+
+.quickActions {
   display: flex;
-  flex-direction: column;
-  gap: $space-6;
+  flex-wrap: wrap;
+  gap: $space-3;
+}
+
+.primaryAction {
+  @include primary-button;
+  @include focus-ring;
+  text-decoration: none;
+}
+
+.secondaryAction {
+  @include secondary-button;
+  @include focus-ring;
+  text-decoration: none;
 }
 
 .kpiGrid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: $space-5;
 }
 
 .kpiCard {
   @include card;
+  @include focus-ring;
   padding: $space-5;
   display: flex;
   align-items: flex-start;
   gap: $space-4;
+  color: inherit;
+  text-decoration: none;
+  transition: background-color 150ms, border-color 150ms;
+
+  &:hover {
+    background: $color-surface-dim;
+    border-color: $color-primary;
+  }
 }
 
 .kpiIcon {
@@ -35,7 +88,6 @@
 .success { background: #E3EFE6; color: #2F5E3E; }
 .slate   { background: #E3EAF0; color: $color-slate; }
 .gold    { background: #F3E6C8; color: $color-warning; }
-.purple  { background: #E8E1F5; color: $color-purple; }
 
 .kpiLabel {
   font-size: 12.5px;
@@ -52,9 +104,101 @@
   color: $color-on-surface;
 }
 
+.kpiContext {
+  margin-top: $space-1;
+  font-size: 12px;
+  color: $color-on-surface-variant;
+}
+
+.statStrip {
+  @include card;
+  display: flex;
+  padding: $space-3 0;
+}
+
+.stat {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  padding: $space-1 $space-5;
+  font-size: 13px;
+  color: $color-on-surface-variant;
+
+  svg { flex-shrink: 0; }
+
+  & + & { border-left: 1px solid $color-outline-variant; }
+}
+
+.statLabel {
+  flex: 1;
+}
+
+.statValue {
+  font-size: 15px;
+  font-weight: 600;
+  color: $color-on-surface;
+}
+
+.attendanceCard {
+  @include card;
+  padding: $space-6;
+}
+
+.cardHeader {
+  @include header-row;
+  gap: $space-4;
+  margin-bottom: $space-5;
+}
+
+.segmentBar {
+  display: flex;
+  gap: 2px;
+  height: 32px;
+  border-radius: $radius-sm;
+  overflow: hidden;
+}
+
+.segment {
+  flex-basis: 0;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.present { background: $color-success; color: $color-on-primary; }
+.late    { background: $color-warning; color: $color-on-surface; }
+.leave   { background: #3D5A80; color: $color-on-primary; }
+.absent  { background: $color-error; color: $color-on-primary; }
+
+.attendanceCounts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: $space-4;
+  margin-top: $space-5;
+  list-style: none;
+}
+
+.attendanceItem {
+  display: flex;
+  flex-direction: column;
+  gap: $space-1;
+  font-size: 13px;
+}
+
+.attendanceValue {
+  font-size: 20px;
+  font-weight: 600;
+  color: $color-on-surface;
+}
+
 .chartsRow {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: $space-5;
 }
 
@@ -95,11 +239,21 @@
   width: 10px;
   height: 10px;
   border-radius: $radius-full;
+  flex-shrink: 0;
 }
 
 .legendCount {
-  color: $color-on-surface-variant;
+  color: $color-on-surface;
   font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.legendShare {
+  display: inline-block;
+  min-width: 48px;
+  text-align: right;
+  color: $color-on-surface-variant;
+  font-weight: 400;
 }
 
 .donutRow {
@@ -117,19 +271,41 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: $space-4;
 }
 
 .listTitle {
+  @include focus-ring;
   font-size: 15px;
   font-weight: 600;
   color: $color-on-surface;
 }
 
 .viewAll {
+  @include focus-ring;
   font-size: 13px;
-  color: $color-primary;
+  color: $color-primary-dark;
   font-weight: 500;
-  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+
+  &:hover { text-decoration: underline; }
+}
+
+.listMessage {
+  padding: 0 $space-6;
+  font-size: 13px;
+  color: $color-on-surface-variant;
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $space-2;
+  padding: $space-6 0;
+  font-size: 14px;
+  color: $color-on-surface-variant;
 }
 
 .listBody {
@@ -198,6 +374,7 @@
 
 .approve {
   @include button-base;
+  @include focus-ring;
   height: 34px;
   padding: 0 $space-4;
   border-radius: $radius-sm;
@@ -210,6 +387,7 @@
 
 .decline {
   @include button-base;
+  @include focus-ring;
   height: 34px;
   padding: 0 $space-4;
   border-radius: $radius-sm;
@@ -219,4 +397,49 @@
   font-size: 13px;
 
   &:hover { background: $color-surface-container-low; }
+}
+
+@container (max-width: 900px) {
+  .kpiGrid,
+  .chartsRow {
+    gap: $space-4;
+  }
+
+  .kpiGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .chartsRow { grid-template-columns: minmax(0, 1fr); }
+}
+
+@container (max-width: 680px) {
+  .statStrip { flex-direction: column; }
+
+  .stat + .stat { border-left: none; }
+
+  // Narrow segments cannot hold their text; the counts below carry the labels
+  .segmentLabel { display: none; }
+
+  .segmentBar { height: 16px; }
+
+  .attendanceCounts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  .row {
+    flex-wrap: wrap;
+    gap: $space-3;
+  }
+
+  .rowRight { flex-wrap: wrap; }
+}
+
+@container (max-width: 480px) {
+  .kpiGrid { grid-template-columns: minmax(0, 1fr); }
+
+  .donutRow { flex-direction: column; }
+
+  .legend {
+    flex: none;
+    width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .page { padding: $space-4; }
 }
