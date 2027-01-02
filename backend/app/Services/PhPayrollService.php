@@ -318,4 +318,20 @@ class PhPayrollService
     {
         return round($totalBasicEarned / 12, 2);
     }
+
+    /**
+     * Pay period covering a date: the whole month for monthly, otherwise the 1st–15th or 16th–month end.
+     *
+     * @return array{start_date: string, end_date: string}
+     */
+    public function periodFor(\DateTimeInterface $date, string $frequency): array
+    {
+        $isMonthly = $frequency === 'monthly';
+        $isFirstHalf = (int) $date->format('j') <= 15;
+
+        return [
+            'start_date' => $date->format($isMonthly || $isFirstHalf ? 'Y-m-01' : 'Y-m-16'),
+            'end_date' => $date->format(! $isMonthly && $isFirstHalf ? 'Y-m-15' : 'Y-m-t'),
+        ];
+    }
 }

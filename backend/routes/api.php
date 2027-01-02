@@ -46,6 +46,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/leave-requests/{leaveRequest}/reject', [LeaveController::class, 'reject']);
 
     // Payroll
+    Route::post('/payroll/run', [PayrollController::class, 'run']);
     Route::get('/payroll/periods', [PayrollController::class, 'periods']);
     Route::post('/payroll/periods', [PayrollController::class, 'createPeriod']);
     Route::get('/payroll/periods/{payrollPeriod}/records', [PayrollController::class, 'index']);

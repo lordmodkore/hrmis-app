@@ -22,7 +22,24 @@
 .employeeCount { font-size: 13px; color: $color-on-surface-variant; }
 .actions { display: flex; align-items: center; gap: $space-3; }
 .exportBtn { @include secondary-button; }
-.runBtn { @include primary-button; }
+.runBtn {
+  @include primary-button;
+
+  &[aria-disabled='true'] {
+    opacity: 0.6;
+    cursor: default;
+  }
+}
+
+.notice {
+  font-size: 13px;
+  color: $color-success;
+
+  // Cancels the page gap while there is nothing to show
+  &:empty { margin-top: -$space-6; }
+}
+
+.noticeError { color: $color-error; }
 
 .summaryGrid {
   display: grid;

@@ -1,4 +1,7 @@
+import { useState } from 'react';
 import { Download, Play, Calendar } from 'lucide-react';
+import { useAuth } from '../auth/AuthContext';
+import { TOKEN_KEY, runPayroll, type ApiError } from '../auth/api';
 import { payrollSummary, payrollRecords, formatCurrency } from '../data/mockData';
 import styles from './Payroll.module.scss';
 
@@ -11,6 +14,32 @@ const summaryCards = [
 ];
 
 export default function Payroll() {
+  const { retry } = useAuth();
+  const [busy, setBusy] = useState(false);
+  const [notice, setNotice] = useState({ text: '', isError: false });
+
+  const run = async () => {
+    if (busy) return;
+    setBusy(true);
+    setNotice({ text: '', isError: false });
+
+    try {
+      const { records_count: count } = await runPayroll(localStorage.getItem(TOKEN_KEY) ?? '');
+      setNotice({ text: `Payroll run for ${count} employee${count === 1 ? '' : 's'}.`, isError: false });
+    } catch (error) {
+      const { status } = error as ApiError;
+      if (status === 401) {
+        retry();
+        return;
+      }
+      // The server answers 422 when the current period is already computed.
+      setNotice(status === 422
+        ? { text: 'Payroll for this period was already run.', isError: false }
+        : { text: 'We could not run payroll. Try again.', isError: true });
+    }
+    setBusy(false);
+  };
+
   return (
     <div className={styles.page}>
       <div className={styles.header}>
@@ -23,9 +52,13 @@ export default function Payroll() {
         </div>
         <div className={styles.actions}>
           <button className={styles.exportBtn}><Download size={16} /> Export Payslips</button>
-          <button className={styles.runBtn}><Play size={16} /> Run Payroll</button>
+          <button type="button" className={styles.runBtn} aria-disabled={busy} onClick={run}>
+            <Play size={16} /> Run Payroll
+          </button>
         </div>
       </div>
+
+      <p role="status" className={`${styles.notice} ${notice.isError ? styles.noticeError : ''}`}>{notice.text}</p>
 
       <div className={styles.summaryGrid}>
         {summaryCards.map(s => (

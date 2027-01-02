@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\AuditLog;
+use App\Models\CompanySetting;
 use App\Models\Employee;
 use App\Models\PayrollPeriod;
 use App\Models\PayrollRecord;
@@ -56,6 +57,22 @@ class PayrollController extends Controller
         AuditLog::log('create', 'payroll', "Created payroll period: {$period->label}");
 
         return response()->json($period, 201);
+    }
+
+    /**
+     * Compute payroll for the current pay period, creating the period if needed.
+     */
+    public function run(Request $request): JsonResponse
+    {
+        $frequency = CompanySetting::getValue('pay_frequency', 'semi_monthly');
+
+        // A new model does not pick up the column default, and compute() only accepts drafts.
+        $period = PayrollPeriod::firstOrCreate(
+            $this->payrollService->periodFor(now(), $frequency),
+            ['frequency' => $frequency, 'status' => 'draft'],
+        );
+
+        return $this->compute($request, $period);
     }
 
     /**
