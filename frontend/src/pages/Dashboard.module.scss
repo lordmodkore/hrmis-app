@@ -1,8 +1,10 @@
 @use '../styles/tokens' as *;
 
-@mixin focus-ring {
+$touch-target: 44px;
+
+@mixin focus-ring($color: $color-primary-dark) {
   &:focus-visible {
-    outline: 2px solid $color-primary-dark;
+    outline: 2px solid $color;
     outline-offset: 2px;
   }
 }
@@ -13,226 +15,284 @@
   container-type: inline-size;
 }
 
-.header {
-  @include header-row;
-  flex-wrap: wrap;
+.state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   gap: $space-4;
-}
-
-.heading {
-  font-family: $font-display;
-  font-size: 22px;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  color: $color-on-surface;
-}
-
-.today {
-  margin-top: $space-1;
-  font-size: 13.5px;
+  padding: $space-8 0;
+  font-size: 14px;
+  text-align: center;
   color: $color-on-surface-variant;
 }
 
-.quickActions {
-  display: flex;
+.retry {
+  @include secondary-button;
+  @include focus-ring;
+}
+
+.header {
+  @include header-row;
   flex-wrap: wrap;
   gap: $space-3;
 }
 
-.primaryAction {
-  @include primary-button;
-  @include focus-ring;
-  text-decoration: none;
-}
-
-.secondaryAction {
-  @include secondary-button;
-  @include focus-ring;
-  text-decoration: none;
-}
-
-.kpiGrid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: $space-5;
-}
-
-.kpiCard {
-  @include card;
-  @include focus-ring;
-  padding: $space-5;
-  display: flex;
-  align-items: flex-start;
-  gap: $space-4;
-  color: inherit;
-  text-decoration: none;
-  transition: background-color 150ms, border-color 150ms;
-
-  &:hover {
-    background: $color-surface-dim;
-    border-color: $color-primary;
-  }
-}
-
-.kpiIcon {
-  width: 46px;
-  height: 46px;
-  border-radius: $radius-md;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.rust    { background: $color-primary-light; color: $color-primary-dark; }
-.success { background: #E3EFE6; color: #2F5E3E; }
-.slate   { background: #E3EAF0; color: $color-slate; }
-.gold    { background: #F3E6C8; color: $color-warning; }
-
-.kpiLabel {
-  font-size: 12.5px;
-  color: $color-on-surface-variant;
-  font-weight: 500;
-  margin-bottom: $space-1;
-}
-
-.kpiValue {
+.today {
   font-family: $font-display;
-  font-size: 24px;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  color: $color-on-surface;
-}
-
-.kpiContext {
-  margin-top: $space-1;
-  font-size: 12px;
-  color: $color-on-surface-variant;
-}
-
-.statStrip {
-  @include card;
-  display: flex;
-  padding: $space-3 0;
-}
-
-.stat {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  gap: $space-2;
-  padding: $space-1 $space-5;
-  font-size: 13px;
-  color: $color-on-surface-variant;
-
-  svg { flex-shrink: 0; }
-
-  & + & { border-left: 1px solid $color-outline-variant; }
-}
-
-.statLabel {
-  flex: 1;
-}
-
-.statValue {
-  font-size: 15px;
-  font-weight: 600;
-  color: $color-on-surface;
-}
-
-.attendanceCard {
-  @include card;
-  padding: $space-6;
-}
-
-.cardHeader {
-  @include header-row;
-  gap: $space-4;
-  margin-bottom: $space-5;
-}
-
-.segmentBar {
-  display: flex;
-  gap: 2px;
-  height: 32px;
-  border-radius: $radius-sm;
-  overflow: hidden;
-}
-
-.segment {
-  flex-basis: 0;
-  min-width: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 12px;
-  font-weight: 500;
-  white-space: nowrap;
-}
-
-.present { background: $color-success; color: $color-on-primary; }
-.late    { background: $color-warning; color: $color-on-surface; }
-.leave   { background: #3D5A80; color: $color-on-primary; }
-.absent  { background: $color-error; color: $color-on-primary; }
-
-.attendanceCounts {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: $space-4;
-  margin-top: $space-5;
-  list-style: none;
-}
-
-.attendanceItem {
-  display: flex;
-  flex-direction: column;
-  gap: $space-1;
-  font-size: 13px;
-}
-
-.attendanceValue {
   font-size: 20px;
   font-weight: 600;
   color: $color-on-surface;
 }
 
-.chartsRow {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: $space-5;
+.headerAction {
+  @include secondary-button;
+  @include focus-ring;
+  text-decoration: none;
 }
 
-.chartCard {
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  align-items: start;
+  gap: $space-6;
+}
+
+.main,
+.rail {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: $space-6;
+}
+
+.panel {
   @include card;
   padding: $space-6;
 }
 
-.chartTitle {
+.approval {
+  @include card;
+  padding: $space-6;
+  border-top: 4px solid $color-primary;
+}
+
+.panelHeader {
+  @include header-row;
+  gap: $space-4;
+}
+
+.approvalTitle {
+  @include focus-ring;
+  font-family: $font-display;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: $color-on-surface;
+}
+
+.panelTitle {
   font-size: 15px;
   font-weight: 600;
   color: $color-on-surface;
-  margin-bottom: $space-5;
 }
 
-.legend {
-  flex: 1;
+.textLink {
+  @include focus-ring;
+  display: inline-flex;
+  align-items: center;
+  min-height: $touch-target;
+  font-size: 13px;
+  font-weight: 500;
+  color: $color-primary-dark;
+  text-decoration: none;
+  white-space: nowrap;
+
+  &:hover { text-decoration: underline; }
+}
+
+.meta {
+  font-size: 13px;
+  color: $color-on-surface-variant;
+}
+
+.notice {
+  font-size: 13px;
+  color: $color-success;
+
+  &:not(:empty) { margin-top: $space-3; }
+}
+
+.noticeError { color: $color-error; }
+
+.caughtUp {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: $space-3;
+  margin-top: $space-4;
+  padding: $space-6 $space-4;
+  border-radius: $radius-sm;
+  background: $color-surface-dim;
+  font-size: 14px;
+  color: $color-on-surface-variant;
+
+  svg { flex-shrink: 0; }
+}
+
+.empty {
+  padding: $space-6 0 $space-2;
+  font-size: 14px;
+  text-align: center;
+  color: $color-on-surface-variant;
+}
+
+.requests {
+  margin-top: $space-3;
+  list-style: none;
+}
+
+.request {
+  display: flex;
+  align-items: center;
+  gap: $space-4;
+  padding: $space-4 0;
+  border-top: 1px solid $color-outline-variant;
+
+  &:first-child { border-top: none; }
+  &:last-child { padding-bottom: 0; }
+}
+
+.dateTile {
   display: flex;
   flex-direction: column;
-  gap: $space-2;
-}
-
-.legendRow {
-  display: flex;
   align-items: center;
-  justify-content: space-between;
-  font-size: 13px;
-}
-
-.legendLabel {
-  display: flex;
-  align-items: center;
-  gap: $space-2;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 52px;
+  height: 56px;
+  border-radius: $radius-sm;
+  background: $color-primary-light;
   color: $color-on-surface;
+}
+
+.tileMonth {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.tileDay {
+  font-family: $font-display;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.requestText {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.name {
+  font-size: 15px;
+  font-weight: 600;
+  color: $color-on-surface;
+}
+
+.actions {
+  display: flex;
+  gap: $space-2;
+}
+
+.approve,
+.decline {
+  @include button-base;
+  @include focus-ring;
+  height: $touch-target;
+  padding: 0 $space-4;
+  border-radius: $radius-sm;
+  font-size: 13.5px;
+
+  &[aria-disabled='true'] {
+    opacity: 0.6;
+    cursor: default;
+  }
+}
+
+.approve {
+  background: $color-success;
+  color: $color-on-primary;
+
+  &:hover { opacity: 0.9; }
+}
+
+.decline {
+  background: $color-surface;
+  border: 1px solid $color-outline;
+  color: $color-on-surface;
+
+  &:hover { background: $color-surface-container-low; }
+}
+
+.band {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: $space-3;
+  border-radius: $radius-md;
+  background: $color-on-surface;
+}
+
+.bandItem {
+  @include focus-ring($color-primary);
+  display: flex;
+  flex-direction: column;
+  gap: $space-1;
+  padding: $space-3;
+  border-radius: $radius-sm;
+  color: $color-surface;
+  text-decoration: none;
+  transition: background-color 150ms;
+
+  &:hover { background: rgba($color-surface, 0.08); }
+}
+
+.bandValue {
+  font-family: $font-display;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.bandLabel {
+  font-size: 12.5px;
+  color: $color-outline;
+}
+
+.segmentBar {
+  display: flex;
+  gap: 2px;
+  height: 12px;
+  margin-top: $space-3;
+  border-radius: $radius-full;
+  overflow: hidden;
+}
+
+.present { background: $color-success; }
+.late    { background: $color-warning; }
+.leave   { background: $color-slate; }
+.absent  { background: $color-error; }
+
+.counts {
+  margin-top: $space-4;
+  list-style: none;
+}
+
+.countRow {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  padding: $space-2 0;
+  font-size: 14px;
 }
 
 .dot {
@@ -242,202 +302,69 @@
   flex-shrink: 0;
 }
 
-.legendCount {
-  color: $color-on-surface;
-  font-weight: 500;
+.countLabel { flex: 1; }
+
+.countValue {
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
 
-.legendShare {
-  display: inline-block;
-  min-width: 48px;
-  text-align: right;
-  color: $color-on-surface-variant;
-  font-weight: 400;
-}
-
-.donutRow {
-  display: flex;
-  align-items: center;
-  gap: $space-6;
-}
-
-.listCard {
-  @include card;
-}
-
-.listHeader {
-  padding: $space-6 $space-6 $space-3;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+.departments {
+  display: grid;
   gap: $space-4;
+  margin-top: $space-5;
+  list-style: none;
 }
 
-.listTitle {
-  @include focus-ring;
-  font-size: 15px;
-  font-weight: 600;
-  color: $color-on-surface;
-}
-
-.viewAll {
-  @include focus-ring;
-  font-size: 13px;
-  color: $color-primary-dark;
-  font-weight: 500;
-  text-decoration: none;
-  white-space: nowrap;
-
-  &:hover { text-decoration: underline; }
-}
-
-.listMessage {
-  padding: 0 $space-6;
-  font-size: 13px;
-  color: $color-on-surface-variant;
-}
-
-.empty {
+.departmentRow {
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: $space-2;
-  padding: $space-6 0;
-  font-size: 14px;
-  color: $color-on-surface-variant;
-}
-
-.listBody {
-  padding: 0 $space-6 $space-5;
-  display: flex;
-  flex-direction: column;
-  gap: $space-3;
-}
-
-.row {
-  display: flex;
-  align-items: center;
   justify-content: space-between;
-  padding: $space-3 0;
-  border-bottom: 1px solid $color-outline-variant;
-
-  &:last-child { border-bottom: none; }
-}
-
-.person {
-  display: flex;
-  align-items: center;
   gap: $space-3;
+  font-size: 13.5px;
 }
 
-.avatar {
-  width: 38px;
-  height: 38px;
+.track {
+  height: 6px;
+  margin-top: $space-2;
   border-radius: $radius-full;
-  background: $color-primary-light;
-  color: $color-primary-dark;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 12px;
-  font-weight: 600;
-  flex-shrink: 0;
+  background: $color-surface-container;
+  overflow: hidden;
 }
 
-.name {
-  font-size: 14px;
-  font-weight: 500;
-  color: $color-on-surface;
-}
-
-.meta {
-  font-size: 12px;
-  color: $color-on-surface-variant;
-}
-
-.rowRight {
-  display: flex;
-  align-items: center;
-  gap: $space-3;
-}
-
-.date {
-  font-size: 13px;
-  color: $color-on-surface-variant;
-}
-
-.actions {
-  display: flex;
-  gap: $space-2;
-}
-
-.approve {
-  @include button-base;
-  @include focus-ring;
-  height: 34px;
-  padding: 0 $space-4;
-  border-radius: $radius-sm;
-  background: $color-success;
-  color: $color-on-primary;
-  font-size: 13px;
-
-  &:hover { opacity: 0.9; }
-}
-
-.decline {
-  @include button-base;
-  @include focus-ring;
-  height: 34px;
-  padding: 0 $space-4;
-  border-radius: $radius-sm;
-  background: $color-surface;
-  border: 1px solid $color-outline;
-  color: $color-on-surface-variant;
-  font-size: 13px;
-
-  &:hover { background: $color-surface-container-low; }
+.fill {
+  height: 100%;
+  border-radius: $radius-full;
+  background: $color-primary;
 }
 
 @container (max-width: 900px) {
-  .kpiGrid,
-  .chartsRow {
-    gap: $space-4;
-  }
+  .layout { grid-template-columns: minmax(0, 1fr); }
 
-  .kpiGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .chartsRow { grid-template-columns: minmax(0, 1fr); }
+  .rail {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
 }
 
-@container (max-width: 680px) {
-  .statStrip { flex-direction: column; }
+@container (max-width: 600px) {
+  .rail { grid-template-columns: minmax(0, 1fr); }
 
-  .stat + .stat { border-left: none; }
+  .band { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
-  // Narrow segments cannot hold their text; the counts below carry the labels
-  .segmentLabel { display: none; }
+  .approval,
+  .panel { padding: $space-4; }
 
-  .segmentBar { height: 16px; }
+  .approvalTitle { font-size: 22px; }
 
-  .attendanceCounts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .request { flex-wrap: wrap; }
 
-  .row {
-    flex-wrap: wrap;
-    gap: $space-3;
-  }
+  // Keeps the text beside the date, and the buttons on a row of their own
+  .requestText { flex-basis: calc(100% - 52px - #{$space-4}); }
 
-  .rowRight { flex-wrap: wrap; }
-}
+  .actions { width: 100%; }
 
-@container (max-width: 480px) {
-  .kpiGrid { grid-template-columns: minmax(0, 1fr); }
-
-  .donutRow { flex-direction: column; }
-
-  .legend {
-    flex: none;
-    width: 100%;
-  }
+  .approve,
+  .decline { flex: 1; }
 }
 
 @media (max-width: 768px) {
