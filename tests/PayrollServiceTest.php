@@ -100,6 +100,30 @@ test('computeThirteenthMonth', function () use ($service): void {
     check_amount(8333.33, $service->computeThirteenthMonth(100000));
 });
 
+// ── Pay period ──
+
+$periodCases = [
+    ['2026-04-01', 'semi_monthly', '2026-04-01', '2026-04-15'],
+    ['2026-04-15', 'semi_monthly', '2026-04-01', '2026-04-15'],
+    ['2026-04-16', 'semi_monthly', '2026-04-16', '2026-04-30'],
+    ['2026-04-30', 'semi_monthly', '2026-04-16', '2026-04-30'],
+    ['2024-02-20', 'semi_monthly', '2024-02-16', '2024-02-29'],
+    ['2026-02-20', 'semi_monthly', '2026-02-16', '2026-02-28'],
+    ['2026-12-31', 'semi_monthly', '2026-12-16', '2026-12-31'],
+    ['2026-04-10', 'bi_weekly', '2026-04-01', '2026-04-15'],
+    ['2026-04-01', 'monthly', '2026-04-01', '2026-04-30'],
+    ['2024-02-20', 'monthly', '2024-02-01', '2024-02-29'],
+    ['2026-12-31', 'monthly', '2026-12-01', '2026-12-31'],
+];
+foreach ($periodCases as [$date, $frequency, $start, $end]) {
+    test("periodFor $date $frequency", function () use ($service, $date, $frequency, $start, $end): void {
+        check_same(
+            ['start_date' => $start, 'end_date' => $end],
+            $service->periodFor(new DateTimeImmutable($date), $frequency),
+        );
+    });
+}
+
 // ── Full payslip ──
 
 test('compute monthly', function () use ($service): void {

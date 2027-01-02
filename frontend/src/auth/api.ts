@@ -94,3 +94,6 @@ export const approveLeave = (token: string, id: number) =>
 
 export const rejectLeave = (token: string, id: number) =>
   request<{ id: number }>(`/leave-requests/${id}/reject`, { method: 'POST', token });
+
+export const runPayroll = (token: string) =>
+  request<{ message: string; records_count: number }>('/payroll/run', { method: 'POST', token });
