@@ -99,3 +99,65 @@
     color: $color-on-surface;
   }
 }
+
+.close,
+.backdrop { display: none; }
+
+@media (max-width: #{$sidebar-min-viewport - 1px}) {
+  .sidebar,
+  .sidebar.collapsed {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 30;
+    height: auto;
+    width: 272px;
+    // Hidden, not just off-screen, so its links cannot be reached with Tab.
+    visibility: hidden;
+    transform: translateX(-100%);
+    transition: transform 200ms, visibility 0s 200ms;
+  }
+
+  .sidebar.open {
+    visibility: visible;
+    transform: none;
+    transition: transform 200ms;
+  }
+
+  .backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    background: rgba(36, 31, 26, 0.45);
+    touch-action: none;
+  }
+
+  .logo { padding-right: $space-3; }
+
+  .nav { overscroll-behavior: contain; }
+
+  .close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin-left: auto;
+    border: none;
+    border-radius: $radius-full;
+    background: transparent;
+    color: $color-on-surface-variant;
+    cursor: pointer;
+
+    &:hover { background: $color-surface-dim; }
+  }
+
+  // Collapsing only makes sense beside the page.
+  .toggle { display: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sidebar,
+    .sidebar.collapsed,
+    .sidebar.open { transition: none; }
+  }
+}

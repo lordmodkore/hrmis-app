@@ -1,9 +1,9 @@
 import { NavLink } from 'react-router-dom';
 import {
   LayoutDashboard, Users, Clock, CalendarDays, Banknote,
-  BarChart3, FileText, Settings, Shield, ChevronLeft, ChevronRight
+  BarChart3, FileText, Settings, Shield, ChevronLeft, ChevronRight, X
 } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import styles from './Sidebar.module.scss';
 
 const navItems = [
@@ -18,35 +18,59 @@ const navItems = [
   { to: '/audit-logs', icon: Shield, label: 'Audit Logs' },
 ];
 
-export default function Sidebar() {
+// On narrow screens this is a drawer, shown while `open` is true.
+export default function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
   const [collapsed, setCollapsed] = useState(false);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const showLabels = open || !collapsed;
+
+  useEffect(() => {
+    if (open) closeButtonRef.current?.focus();
+  }, [open]);
 
   return (
-    <aside className={`${styles.sidebar} ${collapsed ? styles.collapsed : ''}`}>
-      <div className={styles.logo}>
-        <div className={styles.mark}>
-          <Users size={18} />
-        </div>
-        {!collapsed && <span className={styles.wordmark}>HRMIS</span>}
-      </div>
-
-      <nav className={styles.nav}>
-        {navItems.map(item => (
-          <NavLink
-            key={item.to}
-            to={item.to}
-            end={item.to === '/'}
-            className={({ isActive }) => `${styles.link} ${isActive ? styles.active : ''}`}
+    <>
+      {open && <div className={styles.backdrop} onClick={onClose} />}
+      <aside
+        id="main-menu"
+        className={`${styles.sidebar} ${collapsed ? styles.collapsed : ''} ${open ? styles.open : ''}`}
+        {...(open && { role: 'dialog', 'aria-modal': true, 'aria-label': 'Main menu' })}
+      >
+        <div className={styles.logo}>
+          <div className={styles.mark}>
+            <Users size={18} />
+          </div>
+          {showLabels && <span className={styles.wordmark}>HRMIS</span>}
+          <button
+            ref={closeButtonRef}
+            type="button"
+            className={styles.close}
+            onClick={onClose}
+            aria-label="Close menu"
           >
-            <item.icon size={19} />
-            {!collapsed && <span>{item.label}</span>}
-          </NavLink>
-        ))}
-      </nav>
+            <X size={20} />
+          </button>
+        </div>
 
-      <button onClick={() => setCollapsed(!collapsed)} className={styles.toggle}>
-        {collapsed ? <ChevronRight size={18} /> : <ChevronLeft size={18} />}
-      </button>
-    </aside>
+        <nav className={styles.nav}>
+          {navItems.map(item => (
+            <NavLink
+              key={item.to}
+              to={item.to}
+              end={item.to === '/'}
+              onClick={onClose}
+              className={({ isActive }) => `${styles.link} ${isActive ? styles.active : ''}`}
+            >
+              <item.icon size={19} />
+              {showLabels && <span>{item.label}</span>}
+            </NavLink>
+          ))}
+        </nav>
+
+        <button onClick={() => setCollapsed(!collapsed)} className={styles.toggle}>
+          {collapsed ? <ChevronRight size={18} /> : <ChevronLeft size={18} />}
+        </button>
+      </aside>
+    </>
   );
 }
