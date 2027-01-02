@@ -15,6 +15,7 @@ class DatabaseSeeder extends Seeder
             HolidaySeeder::class,
             CompanySettingSeeder::class,
             EmployeeSeeder::class,
+            DemoDataSeeder::class,
         ]);
     }
 }

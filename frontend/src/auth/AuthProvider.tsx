@@ -1,8 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import * as api from './api';
+import { TOKEN_KEY } from './api';
 import { AuthContext, type Session } from './AuthContext';
-
-const TOKEN_KEY = 'hrmis.auth.token';
 
 const EXPIRED_NOTICE = 'Your session has ended. Sign in again to continue.';
 const NOT_REVOKED_NOTICE =
